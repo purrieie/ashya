@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<meta name="theme-color" content="#fdfbf7">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Idukki Green Cardamom – AshyaFoods</title>
+<meta name="description" content="Idukki green cardamom: single origin, GI tagged, Extra Bold 8.5–9 mm, no artificial colour. Interactive 3D product page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fustat:wght@300;400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+}}
+</script>
+<style>
+:root{
+  /* colours sampled from ashyafoods.com/products/idukki-green-cardamom */
+  --bg:#fdfbf7; --ink:#222222; --muted:#666666; --body:#5a5049; --soft:#7a6e62;
+  --maroon:#8d1945; --maroon-2:#8b1944; --plum:#3a0a20; --rust:#b1410e; --orange:#c44a1b;
+  --green:#0b4f3d; --gold:#c8892a; --gold-2:#c9a84c; --brown:#7a6040; --brown-2:#9b7040;
+  --navy:#143f69; --line:#e5e1dc; --chip:#faf8f5; --cream:#f5edd8; --red-bar:#da3f3f;
+  --f-display:"Libre Baskerville",Georgia,serif;
+  --f-body:"Fustat",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --stage-h: clamp(380px, 64vh, 620px);
+  --stage-h: clamp(380px, 64svh, 620px);
+  --ease:cubic-bezier(.22,1,.28,1);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --pad:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f-body);overscroll-behavior-y:contain;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-weight:400;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* announcement + header */
+.ann{background:var(--red-bar);color:#fff;font-size:13px;line-height:1.35;text-align:center;position:relative;padding:9px 48px}
+.ann__x{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:#fff;font-size:20px;line-height:1}
+.hdr{position:sticky;top:0;z-index:40;background:#fdfbf7;border-bottom:1px solid rgba(0,0,0,.05)}
+.hdr__in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
+.hdr__logo img{height:46px;width:auto}
+.hdr__nav{display:none;gap:28px;font-size:14px}
+.hdr__nav a{text-decoration:none}
+.hdr__icons{display:flex;justify-content:flex-end;gap:0}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;text-decoration:none;position:relative}
+.icon-btn svg{width:20px;height:20px}
+.cart-count{position:absolute;top:6px;right:4px;min-width:16px;height:16px;border-radius:8px;background:var(--maroon);color:#fff;font-size:12px;line-height:16px;text-align:center;padding:0 3px}
+.menu{display:none;border-top:1px solid var(--line);padding:6px var(--pad) 12px}
+.menu.open{display:block}
+.menu a{display:block;padding:12px 0;font-size:16px;text-decoration:none;border-bottom:1px solid var(--line)}
+
+/* ---------- PRODUCT ---------- */
+.pdp{display:grid;gap:22px;padding-top:12px}
+.viewer{min-width:0}
+.stage{position:relative;height:var(--stage-h);overflow:hidden;background:radial-gradient(120% 90% at 50% 36%,#fffdf8 0%,#f8f0e4 52%,#efe1cc 100%);border:1px solid #efe6d8;
+  touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;outline:none}
+.stage:focus-visible{box-shadow:0 0 0 2px var(--maroon) inset}
+#glc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;transition:opacity .22s ease}
+.loader{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;font-size:13px;color:var(--brown);pointer-events:none;transition:opacity .4s}
+.loader i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(141,25,69,.18);border-top-color:var(--maroon);animation:spin 1s linear infinite}
+.loader.done{opacity:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* stage controls: every control owns a fixed corner */
+.ctl{background:rgba(255,253,249,.94);border:1px solid rgba(58,10,32,.12);color:var(--plum)}
+.tools{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;z-index:6}
+.tools button{width:44px;height:44px;display:grid;place-items:center;padding:0;font-size:22px;line-height:1}
+.tools svg{width:18px;height:18px}
+.jar-btn{position:absolute;left:12px;bottom:12px;z-index:6;height:44px;padding:0 18px 0 14px;display:flex;align-items:center;gap:8px;border:0;background:var(--maroon);color:#fff;font-size:14px;font-weight:600;letter-spacing:.2px;box-shadow:0 6px 18px rgba(141,25,69,.28);transition:opacity .2s}
+.jar-btn svg{width:18px;height:18px}
+.jar-btn[disabled]{opacity:.55;cursor:default}
+.modes{position:absolute;right:12px;bottom:12px;z-index:6;display:flex;padding:0}
+.modes button{height:44px;min-width:52px;padding:0 12px;border:0;background:none;font-size:13px;font-weight:600;color:var(--plum)}
+.modes button[aria-pressed="true"]{background:var(--maroon);color:#fff}
+.modes button[disabled]{opacity:.4;cursor:default}
+.stage-tl{position:absolute;top:12px;left:12px;right:68px;z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}
+.chip-ill{font-size:12px;line-height:1;padding:7px 10px;background:rgba(255,253,249,.86);border:1px solid rgba(58,10,32,.12);color:var(--brown);letter-spacing:.6px;text-transform:uppercase}
+.hint{font-size:12px;line-height:1.35;padding:7px 10px;background:rgba(58,10,32,.72);color:#fff;transition:opacity .4s;max-width:230px}
+.hint.gone{opacity:0}
+
+/* hotspots */
+.hotspots{position:absolute;inset:0;z-index:4;pointer-events:none}
+.pin{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;opacity:0;pointer-events:none;transition:opacity .25s;will-change:transform}
+.pin.on{opacity:1;pointer-events:auto}
+.pin__dot{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--maroon);box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 1px 4px rgba(58,10,32,.3)}
+.pin__dot::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1px solid rgba(141,25,69,.7);animation:pulse 2.8s ease-out infinite}
+.pin.is-active .pin__dot{background:#fff;box-shadow:0 0 0 2.5px var(--maroon),0 1px 4px rgba(58,10,32,.3)}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(2.2);opacity:0}}
+
+/* hotspot card: sits above the bottom control row */
+.hs-card{position:absolute;left:12px;right:12px;bottom:68px;z-index:7;max-width:440px;padding:4px 4px 14px 16px;
+  background:rgba(255,252,246,.74);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 34px rgba(58,10,32,.16);border-radius:6px;
+  opacity:0;transform:translateY(8px);transition:opacity .28s var(--ease),transform .28s var(--ease)}
+.hs-card.on{opacity:1;transform:none}
+.hs-card__top{display:flex;align-items:center}
+.hs-card__no{flex:1;font-size:12px;letter-spacing:1.6px;color:var(--gold);font-weight:600}
+.hs-card__top button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--plum);padding:0}
+.hs-card__top svg{width:18px;height:18px}
+.hs-card h3{font:400 17px/1.3 var(--f-display);color:var(--maroon);margin:0 12px 4px 0}
+.hs-card p{margin:0 12px 0 0;font-size:13.5px;line-height:1.45;color:#3e342c}
+
+/* photos mode */
+.photos{position:absolute;inset:0;background:#f4f1ec;z-index:3}
+.ph-track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.ph-track::-webkit-scrollbar{display:none}
+.ph-track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;position:relative}
+.ph-track img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ph-count{position:absolute;left:12px;top:12px;z-index:2;font-size:12px;padding:7px 10px;pointer-events:none}
+.ph-nav{position:absolute;top:50%;margin-top:-22px;z-index:2;width:44px;height:44px;display:grid;place-items:center;padding:0}
+.ph-nav svg{width:18px;height:18px}
+.ph-prev{left:12px}.ph-next{right:12px}
+
+/* bottom panel: the two tabs + their context row */
+.panel{border:1px solid #efe6d8;border-top:0;background:#fffdf9}
+.tabs{display:grid;grid-template-columns:1fr 1fr}
+.tabs button{height:48px;border:0;border-bottom:2px solid transparent;background:none;font-size:14px;font-weight:600;color:var(--soft);letter-spacing:.2px}
+.tabs button[aria-selected="true"]{color:var(--maroon);border-bottom-color:var(--maroon);background:#fbf5ee}
+.ctx{min-height:58px;display:flex;align-items:center;padding:6px 14px;border-top:1px solid #f1e9dd}
+.ctx p{margin:0;font-size:13px;line-height:1.4;color:var(--body)}
+.ctx b{color:var(--maroon);font-weight:600}
+.range{display:flex;align-items:center;gap:10px;width:100%}
+.range span{font-size:12px;font-weight:600;color:var(--brown);letter-spacing:.4px;text-transform:uppercase;flex:none}
+.range input{flex:1;min-width:0;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;touch-action:pan-x}
+.range input::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--maroon) var(--p,0%),#e6dccd var(--p,0%));border-radius:2px}
+.range input::-moz-range-track{height:4px;background:#e6dccd;border-radius:2px}
+.range input::-moz-range-progress{height:4px;background:var(--maroon)}
+.range input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:#fff;border:3px solid var(--maroon);box-shadow:0 2px 8px rgba(58,10,32,.25)}
+.range input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--maroon)}
+
+/* product info */
+.info{min-width:0}
+.eyebrow-rust{font-size:16px;font-weight:600;color:var(--rust);line-height:1.4;margin:0 0 4px}
+.title{font:400 32px/1.2 var(--f-display);color:var(--maroon)}
+.tagline{font:400 18px/1.4 var(--f-display);color:var(--green);letter-spacing:1.5px;text-transform:uppercase;margin:12px 0 14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.badges li{font:500 12px/1 var(--f-display);color:#3b2f2f;background:#f5eadf;border:1px solid #ecdccc;padding:7px 10px 7px 20px;position:relative;letter-spacing:.2px;border-radius:999px}
+.badges li::before{content:"";position:absolute;left:9px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--gold)}
+.desc{font-size:14px;line-height:1.7;color:#4a4a4a;margin:0 0 18px}
+.price{font-size:24px;line-height:1.2;margin:0}
+.tax{font-size:14px;color:var(--muted);margin:4px 0 16px}
+.grams{display:inline-flex;align-items:center;gap:10px;background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;font-weight:500;color:#3e3e3e;margin-bottom:18px}
+.grams b{font-weight:500;padding-left:10px;border-left:1px solid var(--line)}
+.qty-label{font-size:14px;color:#3e3e3e;margin:0 0 8px}
+.buy-row{display:flex;gap:10px;margin-bottom:10px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);background:#fff;flex:none}
+.qty button{width:44px;height:48px;border:0;background:none;font-size:18px}
+.qty output{min-width:28px;text-align:center;font-size:15px}
+.btn{height:48px;border:1px solid var(--maroon);background:none;color:var(--maroon);font-size:16px;font-weight:500;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn--solid{background:var(--maroon-2);border-color:var(--maroon-2);color:#fff}
+.btn--grow{flex:1}
+.btn--block{width:100%}
+.lab{margin-top:18px;background:#fff;border:1px solid #efe3e8;border-left:3px solid var(--maroon);padding:14px}
+.lab__top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.lab__t{font-size:13px;font-weight:500;color:var(--plum);margin:0}
+.lab__s{font-size:12px;color:#7a4060;margin:2px 0 0}
+.lab__pills{display:flex;gap:6px;flex-wrap:wrap}
+.lab__pills span{font-size:12px;font-weight:500;letter-spacing:.4px;padding:5px 8px;border-radius:999px}
+.pill-pass{background:#edf7f1;color:#1a6b3c}
+.pill-oil{background:#fff8e6;color:#8a6018}
+.lab__bot{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px dashed #eadde3;flex-wrap:wrap}
+.lab__meta{font-size:12px;line-height:1.6;color:#7a4060;margin:0}
+.lab__pdf{height:44px;padding:0 14px;background:var(--maroon);color:#fff;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.lab__pdf svg{width:16px;height:16px}
+
+/* ---------- SECTIONS (rebuilt from the live page) ---------- */
+section.band{padding:56px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:3px;text-transform:uppercase}
+.eyebrow::before,.eyebrow.both::after{content:"";width:24px;height:1px;background:currentColor;opacity:.6}
+h2.big{font:400 34px/1.15 var(--f-display)}
+h2.big em{font-style:italic}
+
+.adv{background:#fefcf7}
+.adv__grid{display:grid;gap:28px}
+.adv .eyebrow{color:var(--gold)}
+.adv h2{color:#1c1712;margin:14px 0 18px}
+.adv h2 em{color:var(--gold)}
+.adv p{font-size:15px;line-height:1.75;color:var(--body);margin:0 0 14px}
+.tbl{background:#faf4e8;border:1px solid #efe2c8}
+.tbl table{width:100%;border-collapse:collapse}
+.tbl th{font-size:12px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:var(--brown-2);text-align:left;padding:14px 10px;border-bottom:1px solid #efe2c8}
+.tbl th:nth-child(2){color:var(--gold)}
+.tbl td{padding:12px 10px;border-bottom:1px solid #f1e6d0;font-size:13px;color:#2a1e0e;vertical-align:middle}
+.tbl tbody tr{background:#fffdf8}
+.tag{display:inline-block;font:500 12px/1.35 var(--f-display);padding:6px 10px 6px 18px;border-radius:999px;position:relative}
+.tag::before{content:"";position:absolute;left:8px;top:12px;width:5px;height:5px;border-radius:50%}
+.tag--a{background:#f8ead0;color:#a0681e}.tag--a::before{background:var(--gold)}
+.tag--b{background:#f2ede5;color:var(--brown)}.tag--b::before{background:#b9a88d}
+.tbl__note{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--brown-2);padding:14px 12px;line-height:1.6;margin:0}
+
+.marq{background:var(--maroon);color:#fff;overflow:hidden;padding:14px 0}
+.marq__track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marq__track span{display:flex;align-items:center;gap:18px;padding-right:18px;font-size:16px;font-weight:500;white-space:nowrap}
+.marq__track img{width:26px;height:26px;filter:brightness(0) invert(1)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+.journey{text-align:center}
+.journey .eyebrow{color:var(--orange);letter-spacing:3.5px}
+.journey h2{color:#1c1712;margin:12px 0 36px}
+.journey h2 em{font-style:italic}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:44px;text-align:left;position:relative}
+.step{display:grid;gap:16px}
+.step__img{aspect-ratio:3/2;width:100%;object-fit:cover;box-shadow:0 18px 40px rgba(60,40,20,.12)}
+.step__no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--orange);color:var(--orange);font-size:13px;font-weight:500;background:var(--bg);margin-right:10px}
+.step__k{display:flex;align-items:center;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--orange)}
+.step h3{font:500 28px/1.2 var(--f-display);color:#1c1712;margin:10px 0 6px}
+.step__sub{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--soft);margin:0 0 12px}
+.step p{font-size:14px;line-height:1.75;color:var(--body);margin:0 0 10px}
+.step p.note{font-size:13px;color:var(--soft)}
+
+.gifts{background:var(--navy);color:#fff;text-align:center}
+.gifts h2{font:400 30px/1.2 var(--f-display);margin-bottom:34px}
+.gifts__grid{display:grid;gap:34px}
+.gift img{width:70px;height:70px;margin:0 auto 12px}
+.gift h3{font:500 18px/1.3 var(--f-display);margin-bottom:8px}
+.gift p{font-size:14px;line-height:1.65;color:rgba(255,255,255,.88);margin:0 auto;max-width:460px}
+
+.promise{background:#faf6ee;text-align:center;position:relative;overflow:hidden}
+.promise__ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 clamp(120px,30vw,360px)/1 var(--f-display);letter-spacing:.05em;color:rgba(201,168,76,.07);pointer-events:none;white-space:nowrap}
+.promise .eyebrow{color:var(--gold-2);letter-spacing:3.8px}
+.promise .eyebrow::before{display:none}
+.promise h2{font:400 44px/1.05 var(--f-display);color:#3b2a14;margin:14px 0 22px;position:relative}
+.promise h2 em{display:block;color:var(--gold-2)}
+.promise p{position:relative;max-width:560px;margin:0 auto 18px;font-size:15px;line-height:1.75;color:var(--brown)}
+
+.faq{text-align:center}
+.faq .eyebrow{color:var(--gold-2);letter-spacing:2.4px}
+.faq h2{color:#1a1208;margin:12px 0 10px}
+.faq h2 em{display:block;color:var(--gold-2)}
+.faq__sub{font-size:14px;color:var(--brown);margin:0 0 30px}
+.faq__list{max-width:720px;margin:0 auto;text-align:left;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:12px 0;font-size:17px;line-height:1.4;color:#1a1208;cursor:pointer;letter-spacing:-.1px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid #ecdcb6;display:grid;place-items:center;color:var(--gold-2);font-style:normal;font-size:16px;transition:transform .25s}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;font-size:15px;font-weight:300;line-height:1.7;color:#7a6840;padding-right:30px}
+.origin-pill{display:inline-flex;align-items:center;gap:8px;margin:36px auto 0;padding:9px 16px;border:1px solid #efe2c8;border-radius:999px;font-size:12px;color:var(--brown-2);background:#fffdf8}
+.origin-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-2)}
+
+.reviews h2{font-size:16px;font-family:var(--f-body);margin-bottom:18px}
+.reviews__empty{text-align:center;font-size:14px}
+.reviews__empty .btn{margin-top:10px;height:44px;font-size:14px}
+
+.foot{background:var(--maroon) url("https://cdn.shopify.com/s/files/1/0713/9898/1763/files/Frame_3.png?width=1800") center/cover no-repeat;color:var(--cream);text-align:center;padding:56px 0 calc(28px + var(--safe-b))}
+.foot__mark{width:min(560px,86%);height:auto;margin:0 auto 8px}
+.foot h2{font:400 34px/1.15 var(--f-display);color:var(--cream);margin:0 0 18px}
+.foot p{font-size:14px;line-height:1.75;max-width:520px;margin:0 auto 26px}
+.foot__three{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:12px;letter-spacing:2.16px;margin-bottom:26px}
+.foot__legal{border-top:1px solid rgba(245,237,216,.25);padding-top:18px;display:flex;flex-direction:column;gap:10px;align-items:center;font-size:12px}
+.foot__links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px}
+.foot__links a{letter-spacing:1.44px;text-decoration:none;padding:12px 8px;min-height:44px;display:inline-flex;align-items:center}
+
+/* sticky buy bar + toast */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(253,251,247,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.05);padding:8px var(--pad) calc(8px + var(--safe-b));transform:translateY(110%);transition:transform .3s var(--ease)}
+.sticky.on{transform:none}
+.sticky__in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.sticky img{width:44px;height:44px;object-fit:cover;flex:none}
+.sticky__t{flex:1;min-width:0}
+.sticky__t b{display:block;font:400 14px/1.3 var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky__t span{font-size:12px;color:var(--muted)}
+.sticky .qty{display:none}
+.sticky .btn{height:44px;font-size:14px;padding:0 14px}
+.sticky .btn:not(.btn--solid){display:none}
+.toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#2a1018;color:#fff;font-size:14px;padding:12px 16px;max-width:calc(100% - 32px);width:max-content;transition:opacity .25s,transform .25s var(--ease);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:600px){
+  h2.big{font-size:44px}
+  .gifts__grid{grid-template-columns:1fr 1fr}
+  .promise h2{font-size:64px}
+  .foot h2{font-size:56px}
+  .sticky .qty{display:flex}
+  .sticky .qty button{height:44px}
+  .sticky .btn:not(.btn--solid){display:inline-flex}
+}
+@media (min-width:990px){
+  :root{--pad:32px;--stage-h:min(76vh,660px);--stage-h:min(76svh,660px)}
+  .ann{font-size:14px}
+  .hdr__in{grid-template-columns:auto 1fr auto;height:84px}
+  .hdr__logo{order:0}.hdr__logo img{height:60px}
+  .hdr__nav{display:flex;justify-content:center}
+  .hdr__menu{display:none}
+  .pdp{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:start;padding-top:28px}
+  .viewer{position:sticky;top:100px}
+  .title{font-size:50px}
+  .tagline{font-size:26px;line-height:1.4}
+  .desc{font-size:15px}
+  .adv__grid{grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+  h2.big{font-size:56px}
+  .steps::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed rgba(196,74,27,.45)}
+  .step{grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .step:nth-child(even) .step__img{order:2}
+  .step:nth-child(even) .step__txt{text-align:right}
+  .step:nth-child(even) .step__k{justify-content:flex-end}
+  .gifts h2{font-size:40px}
+  .promise h2{font-size:84px}
+  .foot h2{font-size:80px}
+  section.band{padding:88px 0}
+  .faq summary{font-size:21px}
+}
+/* ?embed: viewer only, for proposals */
+html.embed .ann,html.embed .hdr,html.embed .info,html.embed main>section,html.embed .marq,html.embed .foot,html.embed .sticky{display:none!important}
+html.embed body{background:#fff}
+html.embed .wrap.pdp{display:block;padding:0;max-width:none}
+html.embed .viewer{position:static}
+html.embed .stage{height:calc(100vh - 108px);height:calc(100svh - 108px);min-height:300px;border:0}
+html.embed .panel{border-left:0;border-right:0;border-bottom:0}
+@media (prefers-reduced-motion:reduce){
+  .marq__track{animation:none}
+  .pin__dot::after{animation:none;opacity:0}
+  .loader i{animation-duration:3s}
+  .hs-card,.sticky,.toast,.hint{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ann" id="ann">Earn Ashya Points on every order | 10 Points = ₹1 reward
+  <button class="ann__x" id="annX" aria-label="Close announcement">×</button>
+</div>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <div class="hdr__menu"><button class="icon-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+    <a class="hdr__logo" href="https://ashyafoods.com/" aria-label="Ashya Foods home"><img src="https://cdn.shopify.com/s/files/1/0713/9898/1763/files/Classic_Dark_Blue_1.png?width=240" width="240" height="208" alt="Ashya Foods"></a>
+    <div class="hdr__icons">
+      <nav class="hdr__nav" aria-label="Main">
+        <a href="https://ashyafoods.com/">Home</a><a href="https://ashyafoods.com/pages/about">About</a><a href="https://ashyafoods.com/collections/premium-range-of-spices">Shop</a><a href="https://ashyafoods.com/pages/contact">Contact</a>
+      </nav>
+      <button class="icon-btn" aria-label="Search" data-demo="Search isn't part of this demo."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn" aria-label="Cart" data-demo="Demo only: the cart isn't connected."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="cart-count" id="cartCount" hidden>0</span></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Mobile">
+    <a href="https://ashyafoods.com/">Home</a><a href="https://ashyafoods.com/pages/about">About</a><a href="https://ashyafoods.com/collections/premium-range-of-spices">Shop</a><a href="https://ashyafoods.com/pages/contact">Contact</a>
+  </nav>
+</header>
+<style>@media (min-width:990px){.hdr__icons{display:contents}.hdr__icons .icon-btn{justify-self:end}.hdr__in{grid-template-columns:auto 1fr auto auto}}</style>
+
+<main>
+<div class="wrap pdp">
+
+  <!-- ===== 3D VIEWER (replaces the image gallery) ===== -->
+  <div class="viewer" id="hero" aria-label="Interactive 3D model of the Ashya Idukki Green Cardamom jar">
+    <div class="stage" id="heroWrap" tabindex="0" aria-describedby="ctxText">
+      <canvas id="glc" aria-hidden="true"></canvas>
+
+      <div class="photos" id="photos" hidden>
+        <div class="ph-track" id="phTrack" aria-label="Product photos" tabindex="0"></div>
+        <span class="ph-count ctl" id="phCount">1 / 8</span>
+        <button class="ph-nav ph-prev ctl" id="phPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="ph-nav ph-next ctl" id="phNext" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+
+      <div class="hotspots" id="hotspots"></div>
+
+      <div class="stage-tl" id="stageTL">
+        <span class="chip-ill" id="illChip" hidden>Illustration</span>
+        <span class="hint" id="hintText">Drag to rotate · pinch to zoom</span>
+      </div>
+
+      <div class="tools" id="tools">
+        <button class="ctl" id="zoomIn" aria-label="Zoom in">+</button>
+        <button class="ctl" id="zoomOut" aria-label="Zoom out">−</button>
+        <button class="ctl" id="resetView" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
+      </div>
+
+      <button class="jar-btn" id="jarBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12M7 8V6.5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 17 6.5V8M6.5 8.5h11a1 1 0 0 1 1 1V19a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9.5a1 1 0 0 1 1-1Z"/></svg><span id="jarBtnText">Open jar</span></button>
+
+      <div class="modes ctl" id="heroBar" role="group" aria-label="View">
+        <button id="mode3d" aria-pressed="true">3D</button>
+        <button id="mode2d" aria-pressed="false">Photos</button>
+      </div>
+
+      <div class="hs-card" id="hsCard" role="dialog" aria-modal="false" aria-labelledby="hsTitle" hidden>
+        <div class="hs-card__top">
+          <span class="hs-card__no" id="hsNo">01 / 06</span>
+          <button id="hsPrev" aria-label="Previous point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button id="hsNext" aria-label="Next point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button id="hsClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <h3 id="hsTitle"></h3>
+        <p id="hsBody"></p>
+      </div>
+
+      <div class="loader" id="heroStatus" role="status" aria-live="polite"><i></i><span id="loadText">Loading 3D…</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="tabs" role="tablist" aria-label="3D scenes">
+        <button role="tab" id="tabJar" aria-selected="true" aria-controls="heroWrap">Jar</button>
+        <button role="tab" id="tabPod" aria-selected="false" aria-controls="heroWrap">Inside the pod</button>
+      </div>
+      <div class="ctx">
+        <p id="ctxText">Tap <b>Open jar</b> or drag the lid up. Tap a dot to read more.</p>
+        <div class="range" id="podRangeRow" hidden>
+          <span>Whole</span>
+          <input type="range" id="podRange" min="0" max="100" value="0" step="1" aria-label="Split the pod open, from whole to opened">
+          <span>Opened</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BUY BOX (live page copy) ===== -->
+  <div class="info">
+    <p class="eyebrow-rust">The Queen of Spices, At Her Boldest</p>
+    <h1 class="title">Idukki Green Cardamom</h1>
+    <p class="tagline">Bold. Aromatic. Authentic.</p>
+    <ul class="badges">
+      <li>GI Tagged</li><li>Extra Bold 8.5–9 mm</li><li>Single Origin — Kerala</li><li>No Artificial Colour</li>
+    </ul>
+    <p class="desc">Idukki green cardamom is prized for its naturally green pods, bold size, and intensely aromatic essential oils. Sourced directly from the misty high ranges of Idukki, Kerala, it is shade-grown, hand-harvested at peak ripeness, and graded Extra Bold with zero artificial colour enhancement.</p>
+    <p class="price"><span class="sr">Regular price</span>Rs. 366.00</p>
+    <p class="tax">Tax included.</p>
+    <div class="grams">Grams Per Jar — 36g <b>₹10.2/gram</b></div>
+    <p class="qty-label">Quantity</p>
+    <div class="buy-row" id="buyBtns">
+      <div class="qty" data-qty>
+        <button aria-label="Decrease quantity" data-step="-1">−</button><output aria-live="polite">1</output><button aria-label="Increase quantity" data-step="1">+</button>
+      </div>
+      <button class="btn btn--grow" data-cart>Add to cart</button>
+    </div>
+    <button class="btn btn--solid btn--block" data-buy>Buy it now</button>
+
+    <div class="lab">
+      <div class="lab__top">
+        <div><p class="lab__t">Lab Verified · NABL Accredited</p><p class="lab__s">FSSAI compliant · Zero adulteration</p></div>
+        <div class="lab__pills"><span class="pill-pass">PASS</span><span class="pill-oil">Volatile Oil 4.0%</span></div>
+      </div>
+      <div class="lab__bot">
+        <p class="lab__meta">Chemtex Labs India Pvt. Ltd. · Ref: CLIPL-2026-10-15055<br>Batch: ASH-IDK-GCR-151026-01 · Tested: 26 Oct 2026<br>Issued to: Ashya Foods Pvt. Ltd.</p>
+        <a class="lab__pdf" href="https://cdn.shopify.com/s/files/1/0713/9898/1763/files/Green_Cardamom_Lab_Test_Report.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Download PDF</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WHY IDUKKI ===== -->
+<section class="band adv">
+  <div class="wrap adv__grid">
+    <div>
+      <span class="eyebrow">The Advantage</span>
+      <h2 class="big">Why <em>Idukki</em> is different</h2>
+      <p>Idukki cardamom grows in the cool, mist-covered high ranges of Kerala's Western Ghats terrain that produces the world's most aromatic cardamom. While most commercial cardamom is blended, undersized, and colour-enhanced, ours is single-origin, naturally green, and graded by hand.</p>
+      <p>Every pod is traceable to one origin. Every batch is tested in a lab. Authentic GI-tagged cardamom, measured not marketed.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">Parameter</th><th scope="col">Ashya Idukki Cardamom</th><th scope="col">Standard Cardamom</th></tr></thead>
+        <tbody>
+          <tr><td>Volatile Oil Content</td><td><span class="tag tag--a">4.0% (lab verified)</span></td><td><span class="tag tag--b">~3.5%, often lower</span></td></tr>
+          <tr><td>Pod Size</td><td><span class="tag tag--a">Extra Bold (8.5–9 mm)</span></td><td><span class="tag tag--b">6–7 mm, mixed lots</span></td></tr>
+          <tr><td>Added Colour</td><td><span class="tag tag--a">Absent (lab verified)</span></td><td><span class="tag tag--b">Frequently colour-enhanced</span></td></tr>
+          <tr><td>Moisture</td><td><span class="tag tag--a">10.8% — well within limits</span></td><td><span class="tag tag--b">Often near 13% ceiling</span></td></tr>
+          <tr><td>Origin</td><td><span class="tag tag--a">Single origin — Idukki, Kerala</span></td><td><span class="tag tag--b">Blended, multi-origin</span></td></tr>
+          <tr><td>Grading</td><td><span class="tag tag--a">Hand-sorted export grade</span></td><td><span class="tag tag--b">Machine-mixed lots</span></td></tr>
+        </tbody>
+      </table>
+      <p class="tbl__note">All values independently verified by Chemtex Labs. Full report available for download.</p>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-label="High Bold Aroma, High Piperine, Extra Bold, Single Origin"><div class="marq__track" id="marq" aria-hidden="true"></div></div>
+
+<!-- ===== JOURNEY ===== -->
+<section class="band journey">
+  <div class="wrap">
+    <span class="eyebrow both">Direct from Farmers to You</span>
+    <h2 class="big">From the Hills of Kerala <em>to Your Home</em></h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<!-- ===== GIFTS ===== -->
+<section class="band gifts">
+  <div class="wrap">
+    <h2>One Pod, Many Gifts</h2>
+    <div class="gifts__grid">
+      <div class="gift"><img src="https://cdn.shopify.com/s/files/1/0713/9898/1763/files/Verified_Cardamom_Oil_Icon_70x70_d6683533-cb9e-42c7-bf62-def371913ddd.png" width="70" height="70" alt="" loading="lazy"><h3>Verified Essential-Oil Rich</h3><p>At 4.0% volatile oil above the FSSR minimum every pod carries an aroma you can smell through the jar. Naturally rich in cineole and terpinyl acetate, the compounds behind cardamom's signature warmth</p></div>
+      <div class="gift"><img src="https://cdn.shopify.com/s/files/1/0713/9898/1763/files/Digestive_Health_Comfort_Icon_70x70_f3b027b6-434b-485f-8d92-a56ac43716d7.png" width="70" height="70" alt="" loading="lazy"><h3>Supports Digestive Comfort</h3><p>Traditionally used across India after meals and in chai to support healthy digestion and soothe the stomach</p></div>
+      <div class="gift"><img src="https://cdn.shopify.com/s/files/1/0713/9898/1763/files/Naturally_Refreshing_Mint_Breath_Icon_70x70_21f179f3-e641-4b39-af53-edb97b094d05.png" width="70" height="70" alt="" loading="lazy"><h3>Naturally Refreshing</h3><p>Chewed for centuries as a natural breath freshener and for oral freshness after food.</p></div>
+      <div class="gift"><img src="https://cdn.shopify.com/s/files/1/0713/9898/1763/files/Everyday_Vitality__Nourishment_and_Energy_70x70_3f9adc49-ad8a-415a-b4f8-04acfa57e191.png" width="70" height="70" alt="" loading="lazy"><h3>Everyday Vitality</h3><p>Contains dietary fibre, minerals, and antioxidant plant compounds a small pod with generous character.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROMISE ===== -->
+<section class="band promise">
+  <div class="promise__ghost" aria-hidden="true">ASHYA</div>
+  <div class="wrap">
+    <span class="eyebrow">Our Promise</span>
+    <h2>We don't just sell <em>spices.</em></h2>
+    <p>We celebrate the world's flavours, honour the hands that grow them, and bring the best to you. Every jar is a promise of origin, potency, and purity.</p>
+    <p>Our cardamom is sourced directly from identified premium farms in Idukki's high ranges verified on-site, sampled, and lab-tested for purity, volatile oil, and safety across 229 pesticide parameters, heavy metals, aflatoxins, and microbiological limits.</p>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="band faq">
+  <div class="wrap">
+    <span class="eyebrow both">Green Cardamom</span>
+    <h2 class="big">Frequently Asked <em>Questions</em></h2>
+    <p class="faq__sub">Everything you need to know about our Green Cardamom .</p>
+    <div class="faq__list" id="faqList"></div>
+    <span class="origin-pill">Single-origin · Pure Idukki Green Cardamom · Kerala, India</span>
+  </div>
+</section>
+
+<section class="band reviews" style="padding-top:8px">
+  <div class="wrap">
+    <h2>Customer Reviews</h2>
+    <div class="reviews__empty"><p style="margin:0">Be the first to write a review</p><button class="btn btn--solid" data-demo="Demo only: reviews aren't connected.">Write a review</button></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img class="foot__mark" src="https://cdn.shopify.com/s/files/1/0713/9898/1763/files/Group_1948756339.svg" width="560" height="90" alt="Ashya Foods" loading="lazy">
+    <h2>Purity. Always a Priority.</h2>
+    <p>Ashya exists to restore trust in everyday ingredients. Through strict single-origin sourcing, traditional cultivation practices, and rigorous scientific validation, every product is created to meet a single standard: uncompromised purity.</p>
+    <div class="foot__three"><span>NOTHING ADDED</span><span>NOTHING HIDDEN</span><span>NOTHING COMPROMISED</span></div>
+    <div class="foot__legal">
+      <span>© 2026 Ashya Foods, All Rights Reserved.</span>
+      <nav class="foot__links" aria-label="Legal">
+        <a href="https://ashyafoods.com/pages/lab-reports">LAB REPORTS</a><a href="https://ashyafoods.com/policies/refund-policy">REFUND POLICY</a><a href="https://ashyafoods.com/policies/terms-of-service">TERMS OF SERVICE</a><a href="https://ashyafoods.com/policies/privacy-policy">PRIVACY POLICY</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div class="sticky__in">
+    <img src="https://cdn.shopify.com/s/files/1/0713/9898/1763/files/idukki-green-cardmom-1.png?width=120" width="44" height="44" alt="">
+    <div class="sticky__t"><b>Idukki Green Cardamom</b><span>Rs. 366.00</span></div>
+    <div class="qty" data-qty><button aria-label="Decrease quantity" data-step="-1">−</button><output>1</output><button aria-label="Increase quantity" data-step="1">+</button></div>
+    <button class="btn" data-cart tabindex="-1">Add to cart</button>
+    <button class="btn btn--solid" data-buy tabindex="-1">Buy it now</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+/* =====================================================================
+   Ashya Idukki Green Cardamom — 3D PDP prototype (demo, not a live cart)
+   All copy below comes from ashyafoods.com/products/idukki-green-cardamom
+   ===================================================================== */
+const $ = (id) => document.getElementById(id);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COARSE = matchMedia('(pointer: coarse)').matches;
+const LOW_END = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;
+const DPR_CAP = LOW_END ? 1.5 : 2;
+const CDN = 'https://cdn.shopify.com/s/files/1/0713/9898/1763/files/';
+
+/* ---------------- content ---------------- */
+const PHOTOS = [1,2,3,4,5,6,7,8].map(n => `${CDN}idukki-green-cardmom-${n}.png`);
+const PHOTO_ALT = ['Ashya Idukki Green Cardamom glass jar, front','Jar with loose and opened pods and a jasmine flower','Purity Certified: Ashya cardamom compared with standard cardamom','Aroma That Speaks of Purity: hands holding a bowl of pods','Top view of pods in a glass bowl with a wooden scoop','The Ashya Promise','Cardamom in a copper cup of chai','Pure and unadulterated spices, approved by FSSAI'];
+
+const STEPS = [
+  {k:'Origin', img:'Misty_Cardamom_Plantation_in_the_Hills.png', t:'Grown in the Mist', s:'Shade-grown at altitude. Zero shortcuts.', p:"Our cardamom thrives under the forest canopy of Idukki's high ranges, where cool climate, abundant rainfall, and rich mountain soil concentrate its aromatic essential oils.", n:'No artificial fertilisers. No colour sprays. Just nature doing its magic.'},
+  {k:'Harvest', img:'Idukki-cardamom-process-img-1.jpg', t:'Hand Picked', s:'Plucked at peak ripeness.', p:'Each pod is harvested by skilled farmers only when fully mature during the prized October–November season ensuring maximum aroma, size, and essential oil content.', n:'Nothing rushed. Nothing machine-stripped.'},
+  {k:'Curing', img:'Naturally_Sun_Dried.png', t:'Slow Cured', s:'Traditional curing locks in the green.', p:'Pods are slow-cured at controlled temperatures rather than heat-dried, preserving volatile oils, the signature green colour, and delicate flavour.', n:'Slow curing locks in pure aroma.'},
+  {k:'Grading', img:'Carefully_Graded.png', t:'Hand Sorted', s:'Extra bold, pod by pod.', p:'Every lot is hand-graded, and only pods measuring 8.5–9 mm make the cut true export-grade Extra Bold, uniform in size and colour.', n:'Every batch lab-tested before packing.'},
+  {k:'Delivery', img:'From_Jar_to_Plate.png', t:'Sealed in Glass', s:'From our jar to your pantry.', p:'Packed in a reusable food-grade glass jar (206 g) and sealed fresh, so the mountain aroma reaches your masala dabba intact.', n:'Because the Queen of Spices deserves a royal welcome.'},
+];
+
+const FAQ = [
+  ['Is this cardamom really from Idukki, Kerala?', "Yes. It is single-origin, sourced from identified premium farms in Idukki's high ranges, and carries GI (Geographical Indication) tag recognition for authentic Kerala cardamom."],
+  ['What does "Extra Bold 8.5–9 mm" mean?', "It's the highest commercial grade only the largest, fully matured pods make the cut. Larger pods mean more seeds, more essential oil, and stronger aroma per pod."],
+  ['Is the green colour natural?', "Yes and it's lab-verified. Our cardamom tested free of added colour. The green comes from slow, controlled traditional curing, never from artificial enhancement."],
+  ['How much cardamom is in one jar?', 'Each jar contains 36 g net of whole green cardamom (Extra Bold grade), packed in a reusable glass jar. MRP is ₹366, inclusive of all taxes.'],
+  ['How much should I use daily?', 'Approximately 1–2 pods per day in food or beverages is commonly used and considered suitable as part of a normal diet.'],
+  ['Is it allergen-free?', 'Cardamom is not one of the commonly listed major food allergens. However, individual spice sensitivities can occur — assess cross-contact and follow applicable FSSAI labelling requirements.'],
+  ['How should I store it?', 'Store in a cool, dry, clean place away from sunlight, moisture, heat, and strong odours. Keep it in the sealed jar for full 12-month shelf life from the date of packaging.'],
+  ['When is it harvested?', 'Our cardamom is harvested once a year, during the October–November season so every jar carries the year\'s freshest crop.'],
+  ['Can I see the lab report?', 'Absolutely. Download the full report (Ref: CLIPL-2026-10-15055) on this page. It covers volatile oil, moisture, added colour, microbiological safety, heavy metals, aflatoxins, and 229 pesticide residues all within FSSR 2011 limits.'],
+];
+
+/* hotspot cards: every line is taken from the live page */
+const PINS = [
+  {tab:'jar', obj:'jar', p:[0,1.0,0.505], n:[0,0,1], view:{t:[0,0.98,0.45], yaw:0.0, pitch:0.06, dist:1.75},
+   title:'Ashya Idukki Green Cardamom', body:'36 g net of whole green cardamom (Extra Bold grade) in a reusable glass jar. Store in a cool, dry place away from sunlight and moisture; keep it sealed for the full 12-month shelf life.'},
+  {tab:'jar', obj:'jar', p:[0.3,0.86,0.5], n:[0.15,0,1], view:{t:[0.1,0.86,0.45], yaw:0.22, pitch:0.06, dist:1.75},
+   title:'Single origin — Idukki, Kerala', body:"Shade-grown under the forest canopy of Idukki's high ranges, and carries GI (Geographical Indication) tag recognition for authentic Kerala cardamom."},
+  {tab:'jar', obj:'lid', p:[0.0,0.12,0.448], n:[0,0.35,1], go:'open', title:'Open the jar'},
+  {tab:'jar', obj:'jar', p:[-0.3,1.17,0.5], n:[-0.2,0.2,1], view:{t:[-0.15,1.14,0.4], yaw:-0.35, pitch:0.3, dist:1.6},
+   title:'Extra Bold, 8.5–9 mm', body:'Every lot is hand-graded, and only pods measuring 8.5–9 mm make the cut. Naturally green: lab-verified free of added colour.'},
+  {tab:'jar', obj:'jar', p:[-0.13,0.56,0.505], n:[0,0,1], view:{t:[-0.05,0.58,0.45], yaw:-0.12, pitch:0.04, dist:1.75},
+   title:'More seeds, more aroma', body:'Larger pods mean more seeds, more essential oil, and stronger aroma per pod. Approximately 1–2 pods per day in food or beverages is commonly used.'},
+  {tab:'jar', obj:'jar', p:[0.28,0.27,0.505], n:[0.1,0,1], view:{t:[0.1,0.3,0.45], yaw:0.2, pitch:0.08, dist:1.8},
+   title:'Lab verified · 4.0% volatile oil', body:'Tested by Chemtex Labs (NABL accredited): volatile oil 4.0%, moisture 10.8%, added colour absent, 229 pesticide residues within FSSR 2011 limits.'},
+  {tab:'pod', obj:'heroA', p:[0.5,0.23,0.36], n:[0,0.55,0.85], view:{t:[0.4,0.6,0.25], yaw:0.35, pitch:0.3, dist:2.8},
+   title:'Naturally green outer shell', body:'The green comes from slow, controlled traditional curing, never from artificial enhancement. Lab-verified free of added colour.'},
+  {tab:'pod', obj:'heroSeeds', p:[-0.3,0.06,0], n:null, open:1, view:{t:[0,0.5,0], yaw:0.2, pitch:0.62, dist:4.4, fit:[2.7,1.6]},
+   title:'The seeds inside', body:"Extra Bold is the highest commercial grade: only the largest, fully matured pods make the cut. Larger pods mean more seeds, more essential oil, and stronger aroma per pod."},
+  {tab:'jar', obj:'spill', p:[0,0.075,0], n:null, when:'open', go:'pod', title:'See inside a pod'},
+];
+
+/* ---------------- page UI (works with or without 3D) ---------------- */
+let toastT;
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2800); }
+
+$('annX').onclick = () => $('ann').remove();
+$('menuBtn').onclick = (e) => { const m = $('menu'); const o = m.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(o)); };
+document.querySelectorAll('[data-demo]').forEach(b => b.addEventListener('click', () => toast(b.dataset.demo)));
+
+let qty = 1, inCart = 0;
+function setQty(n){ qty = Math.max(1, Math.min(20, n)); document.querySelectorAll('[data-qty] output').forEach(o => o.textContent = qty); }
+document.querySelectorAll('[data-qty] button').forEach(b => b.addEventListener('click', () => setQty(qty + (+b.dataset.step))));
+document.querySelectorAll('[data-cart]').forEach(b => b.addEventListener('click', () => { inCart += qty; const c = $('cartCount'); c.textContent = inCart; c.hidden = false; toast(`Added ${qty} × Idukki Green Cardamom to cart (demo only)`); }));
+document.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => toast('Demo only: checkout isn\'t connected.')));
+
+// sticky buy bar once the buy buttons scroll away
+new IntersectionObserver(([en]) => {
+  const on = !en.isIntersecting && en.boundingClientRect.top < 0;
+  const s = $('sticky'); s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on));
+  s.querySelectorAll('button').forEach(b => b.tabIndex = on ? 0 : -1);
+}).observe($('buyBtns'));
+
+// marquee
+{ const item = (t) => `<span><img src="${CDN}Untitled_design_60.png?width=80" width="26" height="26" alt="">${t}</span>`;
+  const set = ['High Bold Aroma','High Piperine','Extra Bold','Single Origin'].map(item).join('');
+  $('marq').innerHTML = set.repeat(4) + set.repeat(4); }
+
+// journey steps
+$('steps').innerHTML = STEPS.map((s, i) => `<li class="step">
+  <img class="step__img" src="${CDN}${s.img}?width=900" srcset="${CDN}${s.img}?width=600 600w, ${CDN}${s.img}?width=900 900w" sizes="(min-width:990px) 40vw, 100vw" width="900" height="600" alt="${s.t}" loading="lazy" decoding="async">
+  <div class="step__txt"><span class="step__k"><span class="step__no">${i+1}</span>${s.k}</span><h3>${s.t}</h3><p class="step__sub">${s.s}</p><p>${s.p}</p><p class="note">${s.n}</p></div></li>`).join('');
+
+// FAQ
+$('faqList').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}<i aria-hidden="true">+</i></summary><p>${a}</p></details>`).join('');
+
+// photos
+$('phTrack').innerHTML = PHOTOS.map((u, i) => `<figure><img src="${u}?width=900" srcset="${u}?width=600 600w, ${u}?width=900 900w, ${u}?width=1400 1400w" sizes="(min-width:990px) 55vw, 100vw" width="1563" height="1563" alt="${PHOTO_ALT[i]}" ${i ? 'loading="lazy"' : ''} decoding="async"></figure>`).join('');
+const track = $('phTrack');
+const phIndex = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+track.addEventListener('scroll', () => { $('phCount').textContent = `${phIndex() + 1} / ${PHOTOS.length}`; }, {passive:true});
+$('phPrev').onclick = () => track.scrollTo({left: Math.max(0, phIndex() - 1) * track.clientWidth, behavior: REDUCED ? 'auto' : 'smooth'});
+$('phNext').onclick = () => track.scrollTo({left: Math.min(PHOTOS.length - 1, phIndex() + 1) * track.clientWidth, behavior: REDUCED ? 'auto' : 'smooth'});
+
+/* ---------------- viewer chrome ---------------- */
+const UI = { tab:'jar', mode:'3d', card:-1, jar:'closed' };
+let V = null; // 3D engine once booted
+
+function hideHint(){ const h = $('hintText'); if (h.classList.contains('gone')) return; h.classList.add('gone'); V && V.ui(); }
+function ctxText(){
+  if (UI.tab === 'pod') return;
+  const t = $('ctxText');
+  if (UI.jar === 'closed') t.innerHTML = 'Tap <b>Open jar</b> or drag the lid up. Tap a dot to read more.';
+  else if (UI.jar === 'open') t.innerHTML = 'Tap any pod to <b>crack it open</b>, or tap the dot to see inside one.';
+  else t.textContent = UI.jar === 'opening' ? 'Opening the jar…' : 'Putting the pods back…';
+}
+function setJarUI(state){
+  UI.jar = state;
+  const b = $('jarBtn');
+  b.disabled = state === 'opening' || state === 'closing';
+  $('jarBtnText').textContent = state === 'closed' ? 'Open jar' : state === 'open' ? 'Close' : state === 'opening' ? 'Opening…' : 'Closing…';
+  b.setAttribute('aria-pressed', String(state === 'open'));
+  ctxText();
+  V && V.ui();
+}
+function setTab(tab){
+  if (UI.tab === tab && UI.mode === '3d') return;
+  closeCard(true);
+  UI.tab = tab;
+  $('tabJar').setAttribute('aria-selected', String(tab === 'jar'));
+  $('tabPod').setAttribute('aria-selected', String(tab === 'pod'));
+  $('jarBtn').hidden = tab !== 'jar';
+  $('illChip').hidden = tab !== 'pod';
+  $('podRangeRow').hidden = tab !== 'pod';
+  $('ctxText').hidden = tab === 'pod';
+  if (tab === 'jar') ctxText();
+  if (UI.mode !== '3d') setMode('3d');
+  V && V.setTab(tab);
+}
+function setMode(mode){
+  if (mode === '3d' && !V) return;
+  UI.mode = mode;
+  const is3d = mode === '3d';
+  closeCard(true);
+  $('photos').hidden = is3d;
+  $('glc').style.visibility = is3d ? 'visible' : 'hidden';
+  $('tools').hidden = !is3d;
+  $('hotspots').hidden = !is3d;
+  $('stageTL').hidden = !is3d;
+  $('jarBtn').hidden = !is3d || UI.tab !== 'jar';
+  $('mode3d').setAttribute('aria-pressed', String(is3d));
+  $('mode2d').setAttribute('aria-pressed', String(!is3d));
+  $('heroWrap').style.touchAction = is3d ? 'none' : 'pan-y';
+  V && V.setActive(is3d);
+}
+$('tabJar').onclick = () => setTab('jar');
+$('tabPod').onclick = () => setTab('pod');
+$('mode3d').onclick = () => setMode('3d');
+$('mode2d').onclick = () => setMode('2d');
+$('jarBtn').onclick = () => { if (!V) return; hideHint(); closeCard(true); UI.jar === 'open' ? V.closeJar() : V.openJar(); };
+$('zoomIn').onclick = () => { hideHint(); V && V.zoom(0.8); };
+$('zoomOut').onclick = () => { hideHint(); V && V.zoom(1.25); };
+$('resetView').onclick = () => { closeCard(true); V && V.reset(); };
+
+const podRange = $('podRange');
+function paintRange(){ podRange.style.setProperty('--p', podRange.value + '%'); }
+podRange.addEventListener('input', () => { paintRange(); hideHint(); V && V.setPodOpen(podRange.value / 100, false); });
+paintRange();
+
+/* hotspot card */
+function tabPins(){ return PINS.map((p, i) => i).filter(i => PINS[i].tab === UI.tab && !PINS[i].go); }
+function openCard(i){
+  if (!V) return;
+  const list = tabPins(); const k = list.indexOf(i); if (k < 0) return;
+  UI.card = i;
+  const p = PINS[i];
+  $('hsNo').textContent = `${String(k + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+  $('hsTitle').textContent = p.title;
+  $('hsBody').textContent = p.body;
+  const c = $('hsCard'); c.hidden = false;
+  requestAnimationFrame(() => c.classList.add('on'));
+  $('tools').hidden = true;
+  hideHint();
+  V.focusPin(i);
+}
+function closeCard(silent){
+  if (UI.card < 0) return;
+  UI.card = -1;
+  const c = $('hsCard'); c.classList.remove('on'); c.hidden = true;
+  if (UI.mode === '3d') $('tools').hidden = false;
+  V && V.unfocus(!silent);
+}
+function stepCard(d){ const list = tabPins(); const k = list.indexOf(UI.card); openCard(list[(k + d + list.length) % list.length]); }
+$('hsClose').onclick = () => closeCard(false);
+$('hsPrev').onclick = () => stepCard(-1);
+$('hsNext').onclick = () => stepCard(1);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCard(false); });
+
+function fallback2D(err){
+  console.warn('3D unavailable, showing photos:', err);
+  $('heroStatus').classList.add('done');
+  $('mode3d').disabled = true;
+  document.querySelector('.panel').hidden = true;
+  UI.mode = '3d'; setMode('2d');
+  UI.mode = '2d';
+}
+
+/* ---------------- 3D boot (lazy, with photo fallback) ---------------- */
+function hasWebGL(){ try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
+function fontsReady(){
+  if (!document.fonts) return Promise.resolve();
+  const want = ['400 40px "Libre Baskerville"','700 40px "Libre Baskerville"','700 30px Fustat','600 30px Fustat'];
+  return Promise.race([Promise.all(want.map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 3500))]);
+}
+function loadImg(src){ return new Promise((res) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; setTimeout(() => res(null), 6000); }); }
+
+let booted = false;
+new IntersectionObserver((ents, obs) => {
+  if (!ents[0].isIntersecting || booted) return;
+  booted = true; obs.disconnect();
+  boot().catch(fallback2D);
+}, {rootMargin:'200px'}).observe($('hero'));
+
+async function boot(){
+  if (!hasWebGL()) throw new Error('WebGL not available');
+  const [THREE, {RoomEnvironment}, {mergeVertices}] = await Promise.all([import('three'), import('three/addons/environments/RoomEnvironment.js'), import('three/addons/utils/BufferGeometryUtils.js')]);
+  const [, logo] = await Promise.all([fontsReady(), loadImg(`${CDN}Classic_Dark_Blue_1.png?width=600`)]);
+  V = createViewer(THREE, RoomEnvironment, mergeVertices, logo);
+  $('heroStatus').classList.add('done');
+  setTimeout(() => $('heroStatus').hidden = true, 500);
+  window.__ashya3d = V; // handy for QA
+}
+
+/* =====================================================================
+   THE 3D ENGINE
+   ===================================================================== */
+function createViewer(THREE, RoomEnvironment, mergeVertices, logoImg){
+  const V3 = THREE.Vector3, Q = THREE.Quaternion;
+  const canvas = $('glc'), stage = $('heroWrap');
+  const rand = mulberry32(20261126);
+
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: !LOW_END, alpha: true, powerPreference: 'high-performance'});
+  let PR = Math.min(devicePixelRatio || 1, DPR_CAP);
+  renderer.setPixelRatio(PR);
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.02;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;   // shadows re-render only when objects move, never for camera moves
+  let shadowDirty = true;
+  const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.03, 60);
+
+  /* ---------- small helpers ---------- */
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeInOut = (t) => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const easeOutBack = (t) => { const c1 = 2.0, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+  const sine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+  const now = () => performance.now();
+  const canvasTex = (c, srgb = true) => { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; return t; };
+
+  /* ---------- studio ---------- */
+  function makeStudio(half, shadowRes){
+    const scene = new THREE.Scene();
+    scene.environment = envTex;
+    scene.environmentIntensity = 0.85;
+    scene.add(new THREE.HemisphereLight(0xfff4e4, 0xe9d6bb, 0.55));
+    const key = new THREE.DirectionalLight(0xfff1df, 1.75);
+    key.position.set(-2.6, 5.4, 3.6);
+    key.castShadow = true;
+    key.shadow.mapSize.set(shadowRes, shadowRes);
+    const sc = key.shadow.camera; sc.left = -half; sc.right = half; sc.top = half; sc.bottom = -half; sc.near = 0.5; sc.far = 16;
+    key.shadow.bias = -0.0005; key.shadow.normalBias = 0.015;
+    scene.add(key, key.target);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.set(3.2, 2.6, -3.4); scene.add(rim);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.ShadowMaterial({color: 0x5a3a1c, opacity: 0.2}));
+    ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+    return {scene, key};
+  }
+  const blobTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.45,'rgba(255,255,255,.55)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0,0,128,128); return canvasTex(c, false); })();
+  function blob(size, opacity){ const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({map: blobTex, color: 0x3b2512, transparent: true, opacity, depthWrite: false, toneMapped: false}));
+    m.rotation.x = -Math.PI / 2; m.position.y = 0.002; m.renderOrder = -1; return m; }
+
+  /* ---------- pod textures (procedural) ---------- */
+  function makePodTextures(W, H){
+    const r = mulberry32(77);
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const b = document.createElement('canvas'); b.width = W; b.height = H; const h = b.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, W, 0);
+    gr.addColorStop(0, '#76633a'); gr.addColorStop(0.045, '#868d4e'); gr.addColorStop(0.2, '#949b58'); gr.addColorStop(0.5, '#9ca25e');
+    gr.addColorStop(0.82, '#929956'); gr.addColorStop(0.95, '#84824a'); gr.addColorStop(1, '#755833');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    h.fillStyle = '#808080'; h.fillRect(0, 0, W, H);
+    for (let i = 0; i < 90; i++){
+      const x = r() * W, y = r() * H, rr = (0.04 + r() * 0.1) * W;
+      const gg = g.createRadialGradient(x, y, 0, x, y, rr);
+      gg.addColorStop(0, r() < .5 ? 'rgba(206,206,130,.13)' : 'rgba(92,96,40,.13)'); gg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gg; g.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+    }
+    // fine ribbing along the length: soft in colour, carried mostly by the bump map
+    const lines = Math.round(H * 0.45);
+    for (let i = 0; i < lines; i++){
+      const y = r() * H, dark = r() < 0.55, lw = (0.6 + r() * 1.4) * H / 256;
+      const x0 = r() * W * 0.08, x1 = W - r() * W * 0.08, wob = (r() - 0.5) * H * 0.02;
+      g.strokeStyle = dark ? `rgba(66,72,32,${0.07 + r() * 0.13})` : `rgba(214,216,160,${0.05 + r() * 0.09})`;
+      g.lineWidth = lw;
+      h.strokeStyle = dark ? `rgba(40,40,40,${0.3 + r() * 0.35})` : `rgba(215,215,215,${0.25 + r() * 0.3})`;
+      h.lineWidth = lw * 1.3;
+      for (const ctx of [g, h]){ ctx.beginPath(); ctx.moveTo(x0, y); ctx.bezierCurveTo(W * .35, y + wob, W * .65, y - wob, x1, y + wob * .5); ctx.stroke(); }
+    }
+    for (const f of [1/6, 1/2, 5/6]){ // the three sutures
+      const y = f * H;
+      g.strokeStyle = 'rgba(80,85,36,.22)'; g.lineWidth = 3 * H / 256; g.beginPath(); g.moveTo(W * .03, y); g.lineTo(W * .97, y); g.stroke();
+      h.strokeStyle = 'rgba(20,20,20,.55)'; h.lineWidth = 3.5 * H / 256; h.beginPath(); h.moveTo(W * .03, y); h.lineTo(W * .97, y); h.stroke();
+    }
+    for (const [x, col] of [[0, 'rgba(110,80,40,'], [W, 'rgba(125,75,35,']]){
+      const eg = g.createLinearGradient(x, 0, x === 0 ? W * .09 : W * .9, 0);
+      eg.addColorStop(0, col + '.75)'); eg.addColorStop(1, col + '0)');
+      g.fillStyle = eg; g.fillRect(0, 0, W, H);
+    }
+    const map = canvasTex(c); map.wrapS = THREE.ClampToEdgeWrapping; map.wrapT = THREE.RepeatWrapping;
+    const bump = canvasTex(b, false); bump.wrapT = THREE.RepeatWrapping;
+    return {map, bump};
+  }
+  function makeInnerTexture(){
+    const W = 256, H = 128, r = mulberry32(31);
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    g.fillStyle = '#c9be96'; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 170; i++){ const y = r() * H; g.strokeStyle = `rgba(${r() < .5 ? '168,154,110' : '222,214,182'},${0.25 + r() * 0.35})`; g.lineWidth = 0.6 + r(); g.beginPath(); g.moveTo(0, y); g.lineTo(W, y + (r() - .5) * 6); g.stroke(); }
+    const t = canvasTex(c); t.wrapT = THREE.RepeatWrapping; return t;
+  }
+  const podTex = makePodTextures(LOW_END ? 512 : 1024, LOW_END ? 256 : 512);
+  const innerTex = makeInnerTexture();
+  const huskMat = new THREE.MeshStandardMaterial({map: podTex.map, bumpMap: podTex.bump, bumpScale: 1.2, roughness: 0.8, metalness: 0});
+  const innerMat = new THREE.MeshStandardMaterial({map: innerTex, color: 0xffffff, roughness: 0.95, side: THREE.DoubleSide});
+  const seedMat = new THREE.MeshStandardMaterial({roughness: 0.5, metalness: 0});
+  const stalkMat = new THREE.MeshStandardMaterial({color: 0x86683a, roughness: 0.85});
+
+  /* ---------- pod geometry ---------- */
+  function podProfile(u, sh){
+    const s = Math.sin(Math.PI * u);
+    return Math.pow(Math.max(s, 0), 0.55 + sh.tip * u) * (1 + sh.fat * (0.5 - u) * 0.3);
+  }
+  function podPoint(u, v, sh, k, out){
+    const pr = podProfile(u, sh) * sh.R * k;
+    const vv = v + sh.twist * u;
+    const r = pr * (1 + 0.085 * Math.cos(3 * vv) + sh.ridge * Math.cos(27 * vv));
+    out[0] = (u - 0.5) * sh.L * (k < 1 ? 0.95 : 1);
+    out[1] = r * Math.cos(v) + sh.bend * (1 - (2*u - 1) * (2*u - 1));
+    out[2] = r * Math.sin(v);
+  }
+  function buildPodGeo(sh, segU, segV, v0, v1, withInner){
+    const pos = [], uv = [], idx = [], p = [0,0,0], q = [0,0,0];
+    const row = segV + 1;
+    for (let i = 0; i <= segU; i++){ const u = i / segU;
+      for (let j = 0; j <= segV; j++){ const v = v0 + (v1 - v0) * j / segV; podPoint(u, v, sh, 1, p); pos.push(p[0], p[1], p[2]); uv.push(u, v / (Math.PI * 2)); } }
+    for (let i = 0; i < segU; i++) for (let j = 0; j < segV; j++){
+      const a = i * row + j, b = (i + 1) * row + j, c = (i + 1) * row + j + 1, d = i * row + j + 1;
+      idx.push(a, d, b, b, d, c);
+    }
+    const outerCount = idx.length;
+    if (withInner){
+      const base = pos.length / 3, K = 0.84;
+      for (let i = 0; i <= segU; i++){ const u = i / segU;
+        for (let j = 0; j <= segV; j++){ const v = v0 + (v1 - v0) * j / segV; podPoint(u, v, sh, K, p); pos.push(p[0], p[1], p[2]); uv.push(u, v / (Math.PI * 2) * 3); } }
+      for (let i = 0; i < segU; i++) for (let j = 0; j < segV; j++){
+        const a = base + i * row + j, b = base + (i + 1) * row + j, c = base + (i + 1) * row + j + 1, d = base + i * row + j + 1;
+        idx.push(a, b, d, b, c, d);
+      }
+      for (const v of [v0, v1]){
+        const rb = pos.length / 3;
+        for (let i = 0; i <= segU; i++){ const u = i / segU; podPoint(u, v, sh, 1, p); podPoint(u, v, sh, K, q); pos.push(p[0], p[1], p[2], q[0], q[1], q[2]); uv.push(u, 0, u, 0.05); }
+        for (let i = 0; i < segU; i++){ const a = rb + i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    if (!withInner && Math.abs(v1 - v0 - Math.PI * 2) < 1e-6){
+      const n = geo.attributes.normal;
+      for (let i = 0; i <= segU; i++){ const a = i * row, b = i * row + segV; const x = n.getX(a) + n.getX(b), y = n.getY(a) + n.getY(b), z = n.getZ(a) + n.getZ(b); const l = Math.hypot(x, y, z) || 1; n.setXYZ(a, x/l, y/l, z/l); n.setXYZ(b, x/l, y/l, z/l); }
+    }
+    if (withInner){ geo.addGroup(0, outerCount, 0); geo.addGroup(outerCount, idx.length - outerCount, 1); }
+    geo.computeBoundingBox(); geo.computeBoundingSphere();
+    return geo;
+  }
+  function halfGeo(sh, res){
+    const A = buildPodGeo(sh, res.u, res.v, 0, Math.PI, true), B = buildPodGeo(sh, res.u, res.v, Math.PI, Math.PI * 2, true);
+    return {A, B, yMin: Math.min(A.boundingBox.min.y, B.boundingBox.min.y)};
+  }
+
+  /* ---------- seeds: small, dark, irregular, packed in a tight cluster ---------- */
+  const seedGeo = (() => {
+    const base = new THREE.IcosahedronGeometry(1, 1); base.deleteAttribute('normal'); base.deleteAttribute('uv');
+    const g = mergeVertices(base), p = g.attributes.position, r = mulberry32(6);
+    for (let i = 0; i < p.count; i++){ const j = 0.84 + r() * 0.28; p.setXYZ(i, p.getX(i) * j * 1.22, p.getY(i) * j * 0.84, p.getZ(i) * j * 0.74); }
+    g.computeVertexNormals(); return g;
+  })();
+  const SEED_COLS = ['#1b0f08','#24140b','#2c190e','#341f12','#3f2616','#160c06'].map(c => new THREE.Color(c));
+  function seedCluster(sh, perSlice, sizeK, r){
+    const step = sh.R * sizeK * 1.5, slices = Math.max(4, Math.round(sh.L * 0.62 / step));
+    const im = new THREE.InstancedMesh(seedGeo, seedMat, slices * perSlice);
+    const m = new THREE.Matrix4(), qq = new Q(), e = new THREE.Euler(), s = new V3(), pp = new V3();
+    let k = 0;
+    for (let sl = 0; sl < slices; sl++){
+      const u = 0.19 + 0.62 * (sl + 0.5) / slices, taper = clamp(podProfile(u, sh) * 1.25, 0.55, 1);
+      const ring = sh.R * sizeK * (perSlice > 3 ? 1.35 : 1.1) * taper;
+      for (let j = 0; j < perSlice; j++){
+        const ang = j * Math.PI * 2 / perSlice + sl * Math.PI / perSlice + (r() - 0.5) * 0.4;
+        pp.set((u - 0.5) * sh.L * 0.95 + (r() - 0.5) * step * 0.3, Math.cos(ang) * ring + sh.bend * (1 - (2*u-1)*(2*u-1)), Math.sin(ang) * ring);
+        const sz = sh.R * sizeK * (0.85 + r() * 0.3) * taper;
+        s.set(sz, sz, sz);
+        qq.setFromEuler(e.set(ang + (r() - .5) * 0.8, r() * 6.3, (r() - .5) * 0.8));
+        m.compose(pp, qq, s); im.setMatrixAt(k, m); im.setColorAt(k, SEED_COLS[Math.floor(r() * SEED_COLS.length)]); k++;
+      }
+    }
+    im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; im.castShadow = true;
+    return im;
+  }
+  function makeHalves(sh, hg, matOuter, matInner, seeds, stalkOn){
+    const halfA = new THREE.Mesh(hg.A, [matOuter, matInner]), halfB = new THREE.Mesh(hg.B, [matOuter, matInner]);
+    halfA.castShadow = halfB.castShadow = true;
+    const hingeA = new THREE.Group(), hingeB = new THREE.Group();
+    hingeA.position.y = hingeB.position.y = hg.yMin; halfA.position.y = halfB.position.y = -hg.yMin;
+    hingeA.add(halfA); hingeB.add(halfB);
+    if (stalkOn){ const st = new THREE.Mesh(new THREE.CylinderGeometry(sh.R * 0.12, sh.R * 0.19, sh.L * 0.07, 14), stalkMat); st.rotation.z = Math.PI / 2; st.position.x = -sh.L * 0.52; halfA.add(st); }
+    seeds.visible = false;
+    const body = new THREE.Group(); body.add(hingeA, hingeB, seeds);
+    const root = new THREE.Group(); root.add(body);
+    return {root, body, hingeA, hingeB, halfA, seeds, sh, restY: -hg.yMin};
+  }
+  function podTint(r, k = 1){ const c = new THREE.Color(); const b = (0.86 + r() * 0.18) * k; c.setRGB(b * (0.92 + r() * 0.08), b * (0.95 + r() * 0.05), b * (0.9 + r() * 0.1)); return c; }
+
+  // three pod shapes shared by the jar fill and the pods that pour out
+  const VARIANTS = [
+    {L: 0.19, R: 0.051, tip: 0.3, fat: 0.35, twist: 0.1, bend: 0.004, ridge: 0},
+    {L: 0.2, R: 0.048, tip: 0.42, fat: 0.15, twist: -0.15, bend: -0.006, ridge: 0},
+    {L: 0.18, R: 0.053, tip: 0.22, fat: 0.55, twist: 0.2, bend: 0.008, ridge: 0},
+  ];
+  const fillGeos = VARIANTS.map(sh => buildPodGeo(sh, LOW_END ? 7 : 9, LOW_END ? 8 : 10, 0, Math.PI * 2, false));
+  const podGeos = VARIANTS.map(sh => buildPodGeo(sh, LOW_END ? 16 : 22, LOW_END ? 12 : 16, 0, Math.PI * 2, false));
+  const restYs = podGeos.map(g => -g.boundingBox.min.y);
+  const halfCache = [];
+  const jarHalf = (k) => halfCache[k] || (halfCache[k] = halfGeo(VARIANTS[k], LOW_END ? {u: 18, v: 10} : {u: 26, v: 16}));
+
+  /* ---------- superellipse jar ---------- */
+  const N_JAR = 7;
+  function seP(t, a, n){ const c = Math.cos(t), s = Math.sin(t); return [a * Math.sign(c) * Math.pow(Math.abs(c), 2 / n), a * Math.sign(s) * Math.pow(Math.abs(s), 2 / n)]; }
+  function seRing(a, n, N){
+    const M = 720, pts = [], cum = [0];
+    for (let k = 0; k <= M; k++){ const t = -Math.PI / 2 + Math.PI * 2 * k / M; const p = seP(t, a, n); pts.push(p); if (k) cum.push(cum[k-1] + Math.hypot(p[0] - pts[k-1][0], p[1] - pts[k-1][1])); }
+    const total = cum[M] || 1, out = []; let s = 0;
+    for (let i = 0; i <= N; i++){ const target = total * i / N; while (s < M - 1 && cum[s + 1] < target) s++; const f = clamp((target - cum[s]) / ((cum[s + 1] - cum[s]) || 1), 0, 1); out.push([lerp(pts[s][0], pts[s+1][0], f), lerp(pts[s][1], pts[s+1][1], f)]); }
+    return out;
+  }
+  function seLathe(rings, N){
+    const pos = [], idx = [], row = N + 1;
+    for (const [y, a, n] of rings){ for (const [x, z] of seRing(a, n, N)) pos.push(x, y, z); }
+    for (let r = 0; r < rings.length - 1; r++) for (let i = 0; i < N; i++){
+      const a = r * row + i, b = (r + 1) * row + i, c = (r + 1) * row + i + 1, d = r * row + i + 1;
+      idx.push(a, b, d, b, c, d);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  }
+  const JAR_RINGS = [
+    [0.000, 0.0, N_JAR], [0.000, 0.40, N_JAR], [0.006, 0.455, N_JAR], [0.022, 0.485, N_JAR], [0.05, 0.498, N_JAR], [0.09, 0.5, N_JAR],
+    [1.15, 0.5, N_JAR], [1.19, 0.497, 6.2], [1.225, 0.485, 4.8], [1.255, 0.462, 3.4], [1.28, 0.435, 2.5], [1.30, 0.415, 2.05], [1.315, 0.41, 2],
+    [1.36, 0.41, 2], [1.365, 0.42, 2], [1.38, 0.42, 2], [1.385, 0.41, 2], [1.40, 0.41, 2], [1.405, 0.42, 2], [1.42, 0.42, 2], [1.425, 0.41, 2],
+    [1.445, 0.41, 2], [1.452, 0.402, 2], [1.452, 0.39, 2], [1.44, 0.388, 2],
+  ];
+  const LID_Y = 1.355;
+
+  function glassMaterial(side, base, edge){
+    const m = new THREE.MeshPhysicalMaterial({color: 0x000000, roughness: 0.04, metalness: 0, ior: 1.5, specularIntensity: 1, envMapIntensity: 2.4, transparent: true, depthWrite: false, side, premultipliedAlpha: true});
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uBase = {value: base}; sh.uniforms.uEdge = {value: edge};
+      sh.fragmentShader = 'uniform float uBase; uniform float uEdge;\n' + sh.fragmentShader.replace('#include <premultiplied_alpha_fragment>', `
+        float fr = pow(1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), 2.6);
+        float ga = clamp(uBase + fr * uEdge, 0.0, 1.0);
+        vec3 gc = clamp(gl_FragColor.rgb + vec3(0.80, 0.86, 0.83) * ga * 0.55, 0.0, 1.0);
+        // keep premultiplied output valid (rgb <= alpha) so Safari composites the canvas correctly
+        gl_FragColor = vec4(gc, clamp(max(ga, max(gc.r, max(gc.g, gc.b))), 0.0, 1.0));`);
+    };
+    m.customProgramCacheKey = () => 'glass' + side + base + edge;
+    return m;
+  }
+
+  /* ---------- label: real 3D pods rendered into the artwork ---------- */
+  function renderLabelArt(W, H){
+    const sc = new THREE.Scene(); sc.environment = envTex; sc.environmentIntensity = 0.6;
+    sc.add(new THREE.HemisphereLight(0xffffff, 0x2f5a46, 0.35));
+    const k = new THREE.DirectionalLight(0xfff3df, 1.25); k.position.set(-0.8, 1.7, 1.3); sc.add(k);
+    const span = 0.6, cam = new THREE.OrthographicCamera(-span / 2, span / 2, span / 2 * H / W, -span / 2 * H / W, 0.01, 10);
+    cam.position.set(0, 0.62, 0.78); cam.lookAt(0, 0.03, 0.01);
+    const r = mulberry32(12), mats = [];
+    const dir = new V3();
+    const put = (vk, x, lift, z, yaw, tilt) => {
+      const mat = huskMat.clone(); mat.color = podTint(r, 1.0); mats.push(mat);
+      const m = new THREE.Mesh(podGeos[vk], mat); m.scale.set(1.1, 0.82, 0.82);
+      dir.set(Math.cos(yaw), tilt, Math.sin(yaw)).normalize();
+      m.quaternion.setFromUnitVectors(new V3(1, 0, 0), dir);
+      m.position.set(x, restYs[vk] * 0.82 + lift, z); sc.add(m);
+    };
+    put(1, -0.17, 0, -0.06, -0.18, 0.02);
+    put(0, -0.02, 0.05, -0.1, 0.55, 0.12);
+    put(2, 0.15, 0, -0.065, 0.2, 0.0);
+    put(1, 0.2, 0, 0.055, -0.12, 0.0);
+    put(2, -0.19, 0, 0.07, 0.1, 0.0);
+    const mat = huskMat.clone(); mat.color = podTint(r, 1.0); mats.push(mat);
+    const cracked = makeHalves(VARIANTS[0], jarHalf(0), mat, innerMat, seedCluster(VARIANTS[0], 3, 0.26, mulberry32(3)), false);
+    cracked.hingeA.rotation.x = 0.72; cracked.hingeB.rotation.x = -0.72; cracked.seeds.visible = true; cracked.seeds.position.y = 0.004; cracked.body.position.y = 0.006;
+    cracked.root.position.set(0.01, cracked.restY * 0.86, 0.065); cracked.root.rotation.y = -0.22; cracked.root.scale.set(1.08, 0.86, 0.86); sc.add(cracked.root);
+    const loose = new THREE.InstancedMesh(seedGeo, seedMat, 4), mm = new THREE.Matrix4(), qq = new Q();
+    [[0.125, 0.135], [0.158, 0.15], [0.19, 0.128], [0.145, 0.172]].forEach(([x, z], i) => { qq.setFromEuler(new THREE.Euler(r() * 3, r() * 6, r() * 3)); mm.compose(new V3(x, 0.011, z), qq, new V3(0.014, 0.014, 0.014)); loose.setMatrixAt(i, mm); loose.setColorAt(i, SEED_COLS[i + 1]); });
+    sc.add(loose);
+    const prevSize = renderer.getSize(new THREE.Vector2()), prevPR = renderer.getPixelRatio();
+    renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+    renderer.render(sc, cam);
+    const out = document.createElement('canvas'); out.width = W; out.height = H; out.getContext('2d').drawImage(renderer.domElement, 0, 0);
+    renderer.setPixelRatio(prevPR); renderer.setSize(Math.max(1, prevSize.x), Math.max(1, prevSize.y), false); // resizing also clears the buffer
+    mats.forEach(m => m.dispose()); loose.dispose(); cracked.seeds.dispose();
+    return out;
+  }
+  function makeLabelTexture(){
+    const W = 1100, H = 1000, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const r = mulberry32(9);
+    const bg = g.createRadialGradient(W * .5, H * .42, 60, W * .5, H * .5, W * .8); bg.addColorStop(0, '#16594a'); bg.addColorStop(1, '#0d4537');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.save(); g.strokeStyle = 'rgba(150,200,170,.12)'; g.lineWidth = 2.2;
+    for (let i = 0; i < 52; i++){ const x = r() * W, y = r() * H * .9, a = r() * Math.PI * 2, s = 34 + r() * 46; r() < .55 ? outlinePod(g, x, y, s, a) : outlineLeaf(g, x, y, s * 1.4, a); }
+    g.restore();
+    // ribbon
+    g.save();
+    const rg = g.createLinearGradient(0, 0, 124, 0); rg.addColorStop(0, '#9c4d36'); rg.addColorStop(1, '#ad5a40');
+    g.fillStyle = rg; g.beginPath(); g.moveTo(0, 0); g.lineTo(124, 0); g.lineTo(124, 268); g.lineTo(62, 304); g.lineTo(0, 268); g.closePath(); g.fill();
+    g.textAlign = 'center'; g.fillStyle = '#fff4e8'; g.font = '700 46px "Libre Baskerville", Georgia, serif'; g.fillText('256+', 62, 72);
+    g.fillStyle = 'rgba(255,230,205,.6)'; g.fillRect(22, 88, 80, 2);
+    g.fillStyle = '#f7cfae'; g.font = '700 24px "Libre Baskerville", Georgia, serif';
+    g.fillText('Quality', 62, 130); g.fillText('Tests', 62, 166); g.font = '700 20px "Libre Baskerville", Georgia, serif'; g.fillText('Approved*', 62, 200);
+    g.restore();
+    if (logoImg){
+      const cropH = logoImg.naturalHeight * 0.855, w = 158, h = w * cropH / logoImg.naturalWidth;
+      const o = document.createElement('canvas'); o.width = 400; o.height = Math.round(400 * cropH / logoImg.naturalWidth); const og = o.getContext('2d');
+      og.drawImage(logoImg, 0, 0, logoImg.naturalWidth, cropH, 0, 0, o.width, o.height);
+      og.globalCompositeOperation = 'source-in'; og.fillStyle = '#ffffff'; og.fillRect(0, 0, o.width, o.height);
+      g.drawImage(o, W / 2 - w / 2, 24, w, h);
+    } else {
+      g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '400 52px "Libre Baskerville", Georgia, serif'; g.fillText('ASHYA', W / 2, 150);
+    }
+    g.textAlign = 'left'; g.fillStyle = '#eca986'; g.font = '400 36px "Libre Baskerville", Georgia, serif';
+    spaced(g, 'IDUKKI', W / 2, 212, 3, 'center');
+    g.fillStyle = '#fbf3e3';
+    smallCaps(g, 'GREEN CARDAMOM', W / 2, 288, 74, 58, 2);
+    // illustration: leaves + soft shadow painted, pods rendered in 3D
+    paintLeaf(g, 455, 448, 175, -2.6); paintLeaf(g, 470, 440, 140, -2.05); paintLeaf(g, 690, 470, 120, -0.35);
+    g.save(); g.filter = 'blur(16px)'; g.fillStyle = 'rgba(0,0,0,.38)'; g.beginPath(); g.ellipse(565, 600, 280, 42, 0, 0, Math.PI * 2); g.fill(); g.restore();
+    try { g.drawImage(renderLabelArt(1280, 660), 245, 320, 640, 330); } catch (e) { console.warn('label art', e); }
+    g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.font = '700 33px Fustat, system-ui, sans-serif';
+    const cols = [[W * .305, '8.5mm+', 'Pod size'], [W * .5, 'High', 'Volatile Oil'], [W * .695, 'Hand', 'Picked']];
+    for (const [x, a, b] of cols){ g.fillText(a, x, 718); g.fillText(b, x, 758); }
+    g.fillRect(W * .405 - 1.5, 688, 3, 80); g.fillRect(W * .595 - 1.5, 688, 3, 80);
+    g.font = '600 24px Fustat, system-ui, sans-serif'; g.fillText('Net Qty : 36g', W / 2, 808);
+    g.fillStyle = '#fff'; g.fillRect(926, 40, 58, 58); g.strokeStyle = '#169c45'; g.lineWidth = 5; g.strokeRect(934, 48, 42, 42);
+    g.fillStyle = '#169c45'; g.beginPath(); g.arc(955, 69, 11, 0, Math.PI * 2); g.fill();
+    g.save(); g.translate(1076, H * .56); g.rotate(-Math.PI / 2); g.fillStyle = 'rgba(255,255,255,.72)'; g.font = '600 15px Fustat, system-ui, sans-serif'; g.textAlign = 'center';
+    spaced(g, 'ILLUSTRATIONS FOR REPRESENTATION PURPOSE ONLY', 0, 0, 1.4, 'center'); g.restore();
+    const ob = g.createLinearGradient(0, 892, 0, H); ob.addColorStop(0, '#bb4a1c'); ob.addColorStop(1, '#ad4118');
+    g.fillStyle = ob; g.fillRect(0, 892, W, H - 892);
+    g.fillStyle = '#ffffff'; g.font = '700 40px Fustat, system-ui, sans-serif';
+    spaced(g, "WORLD'S BEST   |   SINGLE ORIGIN", W / 2, 962, 4.5, 'center');
+    return canvasTex(c);
+  }
+  function spaced(g, text, x, y, sp, align){
+    const chars = [...text], widths = chars.map(ch => g.measureText(ch).width), total = widths.reduce((a, b) => a + b, 0) + sp * (chars.length - 1);
+    let cx = align === 'center' ? x - total / 2 : x; const prev = g.textAlign; g.textAlign = 'left';
+    chars.forEach((ch, i) => { g.fillText(ch, cx, y); cx += widths[i] + sp; }); g.textAlign = prev;
+  }
+  function smallCaps(g, text, x, y, big, small, sp){
+    const parts = [...text].map((ch, i, a) => ({ch, big: i === 0 || i === a.length - 1}));
+    const font = (b) => `400 ${b ? big : small}px "Libre Baskerville", Georgia, serif`;
+    let total = 0; for (const p of parts){ g.font = font(p.big); p.w = g.measureText(p.ch).width; total += p.w + sp; } total -= sp;
+    let cx = x - total / 2; g.textAlign = 'left';
+    for (const p of parts){ g.font = font(p.big); g.fillText(p.ch, cx, y); cx += p.w + sp; }
+  }
+  function outlinePod(g, x, y, s, a){ g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(-s, 0); g.bezierCurveTo(-s * .5, -s * .5, s * .5, -s * .5, s, 0); g.bezierCurveTo(s * .5, s * .5, -s * .5, s * .5, -s, 0); g.moveTo(-s * .8, 0); g.quadraticCurveTo(0, -s * .12, s * .8, 0); g.stroke(); g.restore(); }
+  function outlineLeaf(g, x, y, s, a){ g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(-s, 0); g.quadraticCurveTo(0, -s * .55, s, 0); g.quadraticCurveTo(0, s * .55, -s, 0); g.moveTo(-s, 0); g.lineTo(s * .9, 0);
+    for (let k = -2; k <= 2; k++){ const px = k * s * .32; g.moveTo(px, 0); g.lineTo(px + s * .18, -s * .2); g.moveTo(px, 0); g.lineTo(px + s * .18, s * .2); } g.stroke(); g.restore(); }
+  function paintLeaf(g, cx, cy, len, ang){
+    g.save(); g.translate(cx, cy); g.rotate(ang);
+    const shape = () => { g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(len * .25, -len * .3, len * .7, -len * .26, len, 0); g.bezierCurveTo(len * .7, len * .24, len * .25, len * .28, 0, 0); };
+    const lg = g.createLinearGradient(0, -len * .25, 0, len * .25); lg.addColorStop(0, '#4f9a3e'); lg.addColorStop(.5, '#3a8433'); lg.addColorStop(1, '#22632a');
+    shape(); g.fillStyle = lg; g.fill();
+    g.save(); shape(); g.clip();
+    g.strokeStyle = 'rgba(200,230,170,.35)'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(len * .5, -len * .02, len, 0); g.stroke();
+    g.lineWidth = 1.2; g.strokeStyle = 'rgba(200,230,170,.18)';
+    for (let i = 1; i < 7; i++){ const x = len * i / 7.5; g.beginPath(); g.moveTo(x, 0); g.quadraticCurveTo(x + len * .06, -len * .08, x + len * .1, -len * .18); g.moveTo(x, 0); g.quadraticCurveTo(x + len * .06, len * .08, x + len * .1, len * .18); g.stroke(); }
+    g.restore(); g.restore();
+  }
+
+  /* =================================================================
+     SCENE 1: the jar
+     ================================================================= */
+  const S1 = makeStudio(2.6, LOW_END ? 512 : 1024);
+  const scene = S1.scene;
+  const jarPivot = new THREE.Group(), jarBody = new THREE.Group();
+  jarPivot.add(jarBody); scene.add(jarPivot);
+  const jarBlob = blob(1.9, 0.38); scene.add(jarBlob);
+
+  const glassGeo = seLathe(JAR_RINGS, 96);
+  const glassBack = new THREE.Mesh(glassGeo, glassMaterial(THREE.BackSide, 0.05, 0.35)); glassBack.renderOrder = 1;
+  const glassFront = new THREE.Mesh(glassGeo, glassMaterial(THREE.FrontSide, 0.04, 0.62)); glassFront.renderOrder = 3;
+  const baseGeo = seLathe([[0.004, 0.0, N_JAR], [0.004, 0.47, N_JAR], [0.085, 0.47, N_JAR], [0.088, 0.44, N_JAR], [0.088, 0.0, N_JAR]], 64);
+  const glassBase = new THREE.Mesh(baseGeo, glassMaterial(THREE.FrontSide, 0.16, 0.5)); glassBase.renderOrder = 2;
+  jarBody.add(glassBack, glassBase, glassFront);
+
+  // contents: pods packed layer by layer (no visible core), darker towards the middle
+  {
+    const R = 0.05, HL = 0.082, A = 0.468 - 0.044, AE = 0.462;
+    const inside = (x, z, a = AE) => Math.pow(Math.abs(x) / a, N_JAR) + Math.pow(Math.abs(z) / a, N_JAR) <= 1;
+    const ptSeg = (p, a, b) => { const vx = b[0] - a[0], vz = b[1] - a[1]; const t = clamp(((p[0] - a[0]) * vx + (p[1] - a[1]) * vz) / (vx * vx + vz * vz || 1), 0, 1); return Math.hypot(p[0] - a[0] - vx * t, p[1] - a[1] - vz * t); };
+    const orient = (p, q, s) => Math.sign((q[0] - p[0]) * (s[1] - p[1]) - (q[1] - p[1]) * (s[0] - p[0]));
+    const segDist = (a, b, c, d) => (orient(a, b, c) !== orient(a, b, d) && orient(c, d, a) !== orient(c, d, b)) ? 0 : Math.min(ptSeg(a, c, d), ptSeg(b, c, d), ptSeg(c, a, b), ptSeg(d, a, b));
+    const ring = seRing(A, N_JAR, 600), ring2 = seRing(A - 0.085, N_JAR, 600), items = [];
+    for (let y = 0.135, li = 0; y < 1.13; y += 0.07, li++){
+      const lay = [], top = y > 1.04;
+      const tryPut = (x, z, yaw, interior) => {
+        const c = Math.cos(yaw), s = Math.sin(yaw), a = [x - c * HL, z - s * HL], b = [x + c * HL, z + s * HL];
+        if (!inside(x, z, A + 0.002) || !inside(a[0], a[1]) || !inside(b[0], b[1])) return;
+        for (const o of lay) if (segDist(a, b, o.a, o.b) < 2 * R * 0.8) return;
+        lay.push({a, b});
+        const yy = y + (rand() - 0.5) * 0.03;
+        if (!interior && z > 0.3 && Math.abs(x) < 0.42 && yy > 0.25 && yy < 1.06) return; // behind the label
+        if (interior && !top && LOW_END && rand() < 0.5) return;
+        items.push({x, y: yy, z, yaw, tilt: (rand() - 0.5) * (top ? 0.9 : 0.45), interior: interior && !top});
+      };
+      const off = Math.floor(rand() * 600);
+      for (let i = 0; i < 600; i += 5){ const j = (i + off) % 600, [x, z] = ring[j], [x2, z2] = ring[(j + 4) % 600]; tryPut(x, z, Math.atan2(z2 - z, x2 - x) + (rand() - 0.5) * 0.5, false); }
+      for (let i = 0; i < 600; i += 7){ const j = (i + off + 37) % 600, [x, z] = ring2[j], [x2, z2] = ring2[(j + 4) % 600]; tryPut(x, z, Math.atan2(z2 - z, x2 - x) + (rand() - 0.5) * 1.2, true); }
+      for (let t = 0; t < (LOW_END ? 200 : 500); t++) tryPut((rand() * 2 - 1) * A, (rand() * 2 - 1) * A, rand() * Math.PI, true);
+    }
+    const meshes = fillGeos.map(g => { const m = new THREE.InstancedMesh(g, huskMat, items.length); m.count = 0; m.castShadow = true; return m; });
+    const mtx = new THREE.Matrix4(), qq = new Q(), q2 = new Q(), X = new V3(1, 0, 0), d = new V3(), p = new V3(), s = new V3();
+    items.forEach((it, i) => {
+      const mesh = meshes[i % 3];
+      d.set(Math.cos(it.yaw), Math.sin(it.tilt), Math.sin(it.yaw)).normalize();
+      qq.setFromUnitVectors(X, d); q2.setFromAxisAngle(X, (rand() - 0.5) * 0.7); qq.multiply(q2);
+      const sl = 0.92 + rand() * 0.16; s.set(sl, 0.92 + rand() * 0.14, 0.92 + rand() * 0.14);
+      mtx.compose(p.set(it.x, it.y, it.z), qq, s);
+      mesh.setMatrixAt(mesh.count, mtx); mesh.setColorAt(mesh.count, podTint(rand, it.interior ? 0.8 : 1)); mesh.count++;
+    });
+    meshes.forEach(m => { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; jarBody.add(m); });
+  }
+
+  // label wrapped on the front face
+  {
+    const segX = 72, segY = 6, pos = [], uv = [], idx = [];
+    for (let j = 0; j <= segY; j++){ const y = 0.21 + 0.89 * j / segY;
+      for (let i = 0; i <= segX; i++){ const x = -0.492 + 0.984 * i / segX; const z = Math.pow(Math.pow(0.5, N_JAR) - Math.pow(Math.abs(x), N_JAR), 1 / N_JAR) + 0.0035; pos.push(x, y, z); uv.push(i / segX, j / segY); } }
+    for (let j = 0; j < segY; j++) for (let i = 0; i < segX; i++){ const a = j * (segX + 1) + i, b = a + 1, c = a + segX + 2, d = a + segX + 1; idx.push(a, b, c, a, c, d); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    jarBody.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({map: makeLabelTexture(), roughness: 0.42, metalness: 0})));
+  }
+
+  // lid: glossy black lug cap
+  const lid = new THREE.Group();
+  {
+    const prof = [[0, 0.165], [0.37, 0.165], [0.395, 0.158], [0.41, 0.166], [0.425, 0.172], [0.438, 0.169], [0.448, 0.158], [0.455, 0.14], [0.456, 0.03], [0.452, 0.006], [0.446, 0], [0.436, 0], [0.436, 0.145], [0, 0.145]].reverse().map(([x, y]) => new THREE.Vector2(x, y));
+    const lidMesh = new THREE.Mesh(new THREE.LatheGeometry(prof, 96), new THREE.MeshPhysicalMaterial({color: 0x0a0a0b, roughness: 0.38, metalness: 0, specularIntensity: 0.22, clearcoat: 0.15, clearcoatRoughness: 0.22, envMapIntensity: 0.3, side: THREE.DoubleSide}));
+    lidMesh.castShadow = true; lid.add(lidMesh);
+  }
+  lid.position.y = LID_Y; scene.add(lid);
+  const lidBlob = blob(1.1, 0.0); scene.add(lidBlob);
+
+  /* ---------- the pods that pour out (instanced while whole, real halves once cracked) ---------- */
+  const N_POD = LOW_END ? 20 : 24;
+  const pods = [];
+  const wholeMeshes = podGeos.map(g => { const m = new THREE.InstancedMesh(g, huskMat, N_POD); m.count = 0; m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
+  const TIP_DIR = new V3(Math.SQRT1_2, 0, Math.SQRT1_2);
+  const LID_REST = new V3(-0.98, 0, -0.62);
+  {
+    const rr = mulberry32(4242), rest = [];
+    let guard = 0;
+    while (rest.length < N_POD && guard++ < 8000){
+      const ang = Math.PI / 4 + (rr() * 2 - 1) * 1.02, rad = 0.74 + Math.pow(rr(), 0.85) * 0.8;
+      const x = Math.cos(ang) * rad, z = Math.sin(ang) * rad;
+      if (Math.abs(x) < 0.68 && Math.abs(z) < 0.68) continue;
+      if (Math.hypot(x - LID_REST.x, z - LID_REST.z) < 0.66) continue;
+      if (rest.some(p => Math.hypot(p.x - x, p.z - z) < 0.205)) continue;
+      rest.push(new V3(x, 0, z));
+    }
+    rest.forEach((rp, i) => {
+      const k = i % 3, mesh = wholeMeshes[k], slot = mesh.count++;
+      const sl = 0.92 + rr() * 0.18, sw = 0.92 + rr() * 0.16, tint = podTint(rr);
+      mesh.setColorAt(slot, tint);
+      const root = new THREE.Object3D(); root.visible = false;
+      const p = {i, k, slot, sh: VARIANTS[k], scale: new V3(sl, sw, sw), tint, root, restY: restYs[k] * sw, open: 0, crack: null, halves: null, useHalves: false};
+      p.restPos = rp.clone(); p.restPos.y = p.restY;
+      p.restQuat = new Q().setFromEuler(new THREE.Euler((rr() - 0.5) * 0.14, rr() * Math.PI * 2, 0, 'YXZ'));
+      pods.push(p);
+    });
+    wholeMeshes.forEach(m => { m.instanceColor.needsUpdate = true; });
+  }
+  const ZERO = new THREE.Matrix4().makeScale(0, 0, 0), MX = new THREE.Matrix4(), SV = new V3();
+  function syncPod(p){
+    const s = p.root.scale.x, m = wholeMeshes[p.k];
+    if (p.root.visible && !p.useHalves){ SV.copy(p.scale).multiplyScalar(s); MX.compose(p.root.position, p.root.quaternion, SV); m.setMatrixAt(p.slot, MX); } else m.setMatrixAt(p.slot, ZERO);
+    m.instanceMatrix.needsUpdate = true;
+    if (p.halves){ const g = p.halves.root; g.visible = p.root.visible && p.useHalves; g.position.copy(p.root.position); g.quaternion.copy(p.root.quaternion); g.scale.copy(p.scale).multiplyScalar(s); }
+  }
+  function ensureHalves(p){
+    if (p.halves) return;
+    const mat = huskMat.clone(); mat.color.copy(p.tint);
+    p.halves = makeHalves(p.sh, jarHalf(p.k), mat, innerMat, seedCluster(p.sh, 3, 0.24, mulberry32(p.i + 50)), false);
+    scene.add(p.halves.root);
+  }
+  pods.forEach(syncPod);
+  const spill = pods.reduce((a, p) => (p.restPos.distanceTo(new V3(0.3, p.restY, 1.0)) < a.restPos.distanceTo(new V3(0.3, a.restY, 1.0)) ? p : a), pods[0]);
+
+  const TIP_MAX = 0.62;
+  const tipAxis = new V3(0, 1, 0).cross(TIP_DIR).normalize();
+  const PIVOT = TIP_DIR.clone().multiplyScalar(0.56);
+  jarPivot.position.copy(PIVOT); jarBody.position.copy(PIVOT).negate();
+  const mouthTipped = (() => { jarPivot.quaternion.setFromAxisAngle(tipAxis, TIP_MAX); jarPivot.updateMatrixWorld(true); const m = jarBody.localToWorld(new V3(0, 1.47, 0)); jarPivot.quaternion.identity(); jarPivot.updateMatrixWorld(true); return m; })();
+
+  /* =================================================================
+     SCENE 2: inside the pod (one hero pod, illustration)
+     ================================================================= */
+  let S2 = null, hero = null, heroOpen = 0, heroGoal = null;
+  function buildHero(){
+    S2 = makeStudio(2.2, LOW_END ? 512 : 1024);
+    const hiTex = makePodTextures(LOW_END ? 1024 : 2048, LOW_END ? 512 : 1024);
+    const outer = new THREE.MeshPhysicalMaterial({map: hiTex.map, bumpMap: hiTex.bump, bumpScale: 2.2, roughness: 0.76, metalness: 0, sheen: 0.35, sheenRoughness: 0.55, sheenColor: new THREE.Color(0xe7efb4)});
+    const sh = {L: 2.1, R: 0.56, tip: 0.3, fat: 0.35, twist: 0.12, bend: 0.035, ridge: 0.006};
+    hero = makeHalves(sh, halfGeo(sh, LOW_END ? {u: 80, v: 44} : {u: 120, v: 64}), outer, innerMat, seedCluster(sh, 4, 0.165, mulberry32(99)), true);
+    hero.root.position.y = hero.restY;
+    hero.root.rotation.y = -0.15;
+    S2.scene.add(hero.root);
+    const hb = blob(3.2, 0.3); hb.scale.set(1, 0.45, 1); S2.scene.add(hb);
+    setHeroOpen(0);
+  }
+  function setHeroOpen(t){
+    heroOpen = t; const h = hero;
+    h.hingeA.rotation.x = t * 0.95; h.hingeB.rotation.x = -t * 0.95;
+    h.hingeA.position.z = t * 0.2; h.hingeB.position.z = -t * 0.2;
+    h.body.position.y = t * h.sh.R * 0.32;
+    h.seeds.visible = t > 0.015; h.seeds.position.y = t * h.sh.R * 0.1;
+    dirty = true; shadowDirty = true;
+  }
+
+  /* =================================================================
+     CAMERA (orbit / pinch / tween)
+     ================================================================= */
+  function fitDist(w, h){ const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); return Math.max(h / (2 * t), w / (2 * t * camera.aspect)); }
+  const VIEWS = {
+    closed: () => ({t: [0, 0.76, 0], yaw: -0.42, pitch: 0.2, dist: fitDist(1.8, 2.05)}),
+    open: () => ({t: [0.36, 0.25, 0.42], yaw: 0.3, pitch: 0.62, dist: fitDist(2.9, 2.5) * 0.9}),
+    pod: () => ({t: [0, 0.5, 0], yaw: -0.45, pitch: 0.42, dist: fitDist(2.9, 1.7)}),
+  };
+  const LIMITS = {jar: [0.75, 11], pod: [1.1, 8]};
+  const mkCam = (v) => ({target: new V3(...v.t), yaw: v.yaw, pitch: v.pitch, dist: v.dist, tw: null, vYaw: 0, spin: !REDUCED, touched: false, offY: 0, offGoal: 0});
+  const cams = {};
+  let cam = null, tab = 'jar', active = true, dirty = true, raf = 0, onScreen = true, keepDirty = true, keepAge = 0;
+
+  function tweenCam(v, dur){
+    cam.tw = {from: {t: cam.target.clone(), yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist}, to: {t: new V3(...v.t), yaw: v.yaw, pitch: v.pitch, dist: v.dist}, t0: now(), dur: REDUCED ? 1 : dur * 1000};
+    let dy = cam.tw.to.yaw - cam.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); cam.tw.to.yaw = cam.yaw + dy;
+    dirty = true;
+  }
+  function updateCamera(dt, t){
+    let moving = false;
+    if (cam.tw){
+      const s = clamp((t - cam.tw.t0) / cam.tw.dur, 0, 1), e = easeInOut(s), f = cam.tw.from, to = cam.tw.to;
+      cam.target.lerpVectors(f.t, to.t, e); cam.yaw = lerp(f.yaw, to.yaw, e); cam.pitch = lerp(f.pitch, to.pitch, e); cam.dist = lerp(f.dist, to.dist, e);
+      if (s >= 1) cam.tw = null; moving = true;
+    } else if (!drag){
+      if (Math.abs(cam.vYaw) > 1e-4){ cam.yaw += cam.vYaw; cam.vYaw *= Math.pow(0.9, dt * 60); moving = true; }
+      if (cam.spin && !cam.touched && UI.card < 0){ cam.yaw += 0.16 * dt; moving = true; }
+    }
+    const diff = cam.offGoal - cam.offY;
+    if (Math.abs(diff) > 0.4){ cam.offY += diff * Math.min(1, dt * 7); moving = true; } else cam.offY = cam.offGoal;
+    const cp = Math.cos(cam.pitch);
+    camera.position.set(cam.target.x + cam.dist * cp * Math.sin(cam.yaw), cam.target.y + cam.dist * Math.sin(cam.pitch), cam.target.z + cam.dist * cp * Math.cos(cam.yaw));
+    camera.lookAt(cam.target);
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    if (Math.abs(cam.offY) > 0.5) camera.setViewOffset(W, H, 0, cam.offY, W, H); else if (camera.view && camera.view.enabled) camera.clearViewOffset();
+    return moving;
+  }
+  function touch(){ cam.touched = true; hideHint(); cam.tw = null; }
+
+  /* ---------- pointer input ---------- */
+  const ptrs = new Map();
+  let drag = null, pinch = null;
+  const tmp = new V3(), tmp2 = new V3();
+  function toScreen(v){ const r = canvas.getBoundingClientRect(); tmp2.copy(v).project(camera); return {x: (tmp2.x * 0.5 + 0.5) * r.width + r.left, y: (-tmp2.y * 0.5 + 0.5) * r.height + r.top, z: tmp2.z}; }
+  function lidHit(x, y){
+    if (tab !== 'jar' || jar.state !== 'closed' || UI.card >= 0) return false;
+    const c = toScreen(tmp.set(0, LID_Y + 0.09, 0)), right = new V3().setFromMatrixColumn(camera.matrixWorld, 0);
+    const e = toScreen(new V3(0, LID_Y + 0.09, 0).addScaledVector(right, 0.46));
+    const rad = Math.hypot(e.x - c.x, e.y - c.y);
+    return Math.abs(x - c.x) < rad + 14 && Math.abs(y - c.y) < rad * 0.6 + 26;
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!active) return;
+    canvas.setPointerCapture(e.pointerId);
+    ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    touch();
+    if (ptrs.size === 2){
+      const [a, b] = [...ptrs.values()]; pinch = {d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, dist0: cam.dist}; drag = null;
+    } else if (ptrs.size === 1){
+      drag = {id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, t0: now(), moved: 0, mode: lidHit(e.clientX, e.clientY) ? 'lid' : 'orbit'};
+      cam.vYaw = 0;
+    }
+    dirty = true; start();
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!ptrs.has(e.pointerId)) return;
+    e.preventDefault();
+    ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (pinch && ptrs.size >= 2){
+      const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      cam.dist = clamp(pinch.dist0 * pinch.d0 / d, ...LIMITS[tab]); dirty = true; start(); return;
+    }
+    if (!drag || drag.id !== e.pointerId) return;
+    const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly; drag.lx = e.clientX; drag.ly = e.clientY;
+    drag.moved += Math.abs(dx) + Math.abs(dy);
+    if (drag.mode === 'lid'){
+      const up = drag.y0 - e.clientY, side = Math.abs(e.clientX - drag.x0);
+      if (side > 24 && side > up){ drag.mode = 'orbit'; jar.lift = 0; }
+      else {
+        jar.lift = clamp(up / 110, 0, 1); shadowDirty = true;
+        if (up > 46 && up > side * 1.2){ drag.mode = 'done'; openJar(); }
+        dirty = true; start(); return;
+      }
+    }
+    if (drag.mode !== 'orbit') return;
+    cam.yaw -= dx * 0.0085; cam.pitch = clamp(cam.pitch + dy * 0.0065, -0.55, 1.45); cam.vYaw = -dx * 0.0085;
+    dirty = true; start();
+  }, {passive: false});
+  function endPtr(e){
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.delete(e.pointerId);
+    if (canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+    if (ptrs.size < 2) pinch = null;
+    if (drag && drag.id === e.pointerId){
+      if (e.type === 'pointerup' && drag.moved < 10 && now() - drag.t0 < 600) onTap(e.clientX, e.clientY);
+      if (drag.mode === 'lid' && jar.state === 'closed') jar.liftBack = true;
+      drag = null;
+    }
+    dirty = true; start();
+  }
+  canvas.addEventListener('pointerup', endPtr);
+  canvas.addEventListener('pointercancel', endPtr);
+  canvas.addEventListener('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); touch(); cam.dist = clamp(cam.dist * Math.exp(e.deltaY * 0.01), ...LIMITS[tab]); dirty = true; start(); }, {passive: false});
+  stage.addEventListener('keydown', (e) => {
+    if (!active || e.target !== stage) return;
+    const k = e.key; let used = true;
+    if (k === 'ArrowLeft') cam.yaw += 0.15; else if (k === 'ArrowRight') cam.yaw -= 0.15;
+    else if (k === 'ArrowUp') cam.pitch = clamp(cam.pitch + 0.1, -0.55, 1.45); else if (k === 'ArrowDown') cam.pitch = clamp(cam.pitch - 0.1, -0.55, 1.45);
+    else if (k === '+' || k === '=') cam.dist = clamp(cam.dist * 0.85, ...LIMITS[tab]); else if (k === '-') cam.dist = clamp(cam.dist * 1.18, ...LIMITS[tab]);
+    else used = false;
+    if (used){ e.preventDefault(); touch(); dirty = true; start(); }
+  });
+
+  function onTap(x, y){
+    if (tab !== 'jar' || jar.state !== 'open') return;
+    const right = new V3().setFromMatrixColumn(camera.matrixWorld, 0);
+    let best = null, bd = 1e9;
+    for (const p of pods){
+      if (!p.root.visible) continue;
+      const c = toScreen(p.root.position), e = toScreen(tmp.copy(p.root.position).addScaledVector(right, p.sh.L * p.scale.x * 0.5));
+      const half = Math.hypot(e.x - c.x, e.y - c.y), rad = Math.max(30, half * 1.4);
+      const d = Math.hypot(x - c.x, y - c.y);
+      if (d < rad && d < bd){ bd = d; best = p; best._px = half * 2; }
+    }
+    if (best) toggleCrack(best);
+  }
+  function toggleCrack(p){
+    const opening = p.open < 0.5 && (!p.crack || p.crack.to === 0);
+    ensureHalves(p); p.useHalves = true; syncPod(p);
+    p.crack = {from: p.open, to: opening ? 1 : 0, t0: now(), dur: REDUCED ? 1 : (opening ? 340 : 260)};
+    if (opening){
+      try { navigator.vibrate && navigator.vibrate(12); } catch {}
+      if ((p._px || 0) < 90) tweenCam({t: [p.root.position.x, p.root.position.y, p.root.position.z], yaw: cam.yaw, pitch: Math.max(cam.pitch, 0.78), dist: Math.min(cam.dist, 1.3)}, 0.9);
+    }
+    dirty = true; start();
+  }
+  function updateCracks(t){
+    let busy = false;
+    for (const p of pods){
+      if (!p.crack || !p.halves) continue;
+      const c = p.crack, s = clamp((t - c.t0) / c.dur, 0, 1), h = p.halves;
+      p.open = c.from + (c.to - c.from) * (c.to > c.from ? easeOutBack(s) : easeInOut(s));
+      const pop = c.to > c.from ? Math.sin(Math.PI * s) * 0.014 : 0;
+      h.hingeA.rotation.x = p.open * 0.8; h.hingeB.rotation.x = -p.open * 0.8;
+      h.body.position.y = Math.max(0, p.open) * p.sh.R * 0.18 + pop;
+      h.seeds.visible = p.open > 0.02; h.seeds.position.y = Math.max(0, p.open) * p.sh.R * 0.1;
+      if (s >= 1) p.crack = null; busy = true;
+    }
+    return busy;
+  }
+
+  /* =================================================================
+     JAR SEQUENCE: open (twist, lift aside, tip, pour) / close
+     ================================================================= */
+  const jar = {state: 'closed', t0: 0, lift: 0, liftBack: false, lift0: 0};
+  const OPEN_END = REDUCED ? 0.6 : 3.75, CLOSE_END = REDUCED ? 0.5 : 2.25;
+  const LID_HOVER = new V3(0, LID_Y + 0.11, 0);
+  function resetHalves(p){ p.open = 0; p.crack = null; p.useHalves = false; if (p.halves){ const h = p.halves; h.hingeA.rotation.x = h.hingeB.rotation.x = 0; h.body.position.y = 0; h.seeds.visible = false; } }
+  function openJar(){
+    if (jar.state !== 'closed') return;
+    jar.state = 'opening'; jar.t0 = now(); jar.lift0 = jar.lift; jar.liftBack = false;
+    setJarUI('opening'); hideHint(); closeCard(true);
+    const rr = mulberry32(777);
+    for (const p of pods){
+      resetHalves(p); p.root.scale.setScalar(1);
+      if (REDUCED){ p.fly = {reduced: true, t0: jar.t0 + p.i * 12}; continue; }
+      const S = mouthTipped.clone().add(new V3((rr() - .5) * 0.14, (rr() - .5) * 0.06, (rr() - .5) * 0.14));
+      const R = p.restPos, L1 = new V3().lerpVectors(S, R, 0.8), L2 = new V3().lerpVectors(S, R, 0.95);
+      const TA = 0.5 + rr() * 0.12, v0 = 0.5 + rr() * 0.4, g = 2 * (S.y + v0 * TA - p.restY) / (TA * TA);
+      p.fly = {t0: jar.t0 + (1.62 + p.i * 0.034) * 1000, S, L1, L2, TA, TB: 0.2 + rr() * 0.06, TC: 0.26 + rr() * 0.1, v0, g, hop: 0.03 + rr() * 0.05,
+        axis: new V3(rr() - .5, rr() - .5, rr() - .5).normalize(), spin: 5 + rr() * 6};
+    }
+    tweenCam(VIEWS.open(), 1.7);
+    dirty = true; start();
+  }
+  function closeJar(){
+    if (jar.state !== 'open') return;
+    jar.state = 'closing'; jar.t0 = now();
+    setJarUI('closing'); closeCard(true);
+    const rr = mulberry32(555);
+    pods.forEach((p, k) => {
+      if (p.open > 0.01) p.crack = {from: p.open, to: 0, t0: jar.t0, dur: 200};
+      p.back = REDUCED ? {reduced: true, t0: jar.t0} : {t0: jar.t0 + 180 + (pods.length - 1 - k) * 22, dur: 560, from: p.root.position.clone(), to: new V3((rr() - .5) * 0.16, 1.5, (rr() - .5) * 0.16), q0: p.root.quaternion.clone(), axis: new V3(rr() - .5, rr() - .5, rr() - .5).normalize()};
+    });
+    tweenCam(VIEWS.closed(), 1.4);
+    dirty = true; start();
+  }
+  const qa = new Q();
+  function lidPose(pos, rotY, tilt){ lid.position.copy(pos); lid.rotation.set(tilt * 0.6, rotY, tilt); }
+  function updateJar(t){
+    let busy = false;
+    if (jar.state === 'closed'){
+      if (jar.liftBack){ jar.lift *= 0.82; if (jar.lift < 0.01){ jar.lift = 0; jar.liftBack = false; } busy = true; }
+      lidPose(tmp.set(0, LID_Y + 0.05 * jar.lift, 0), 0.35 * jar.lift, 0);
+      return busy;
+    }
+    const s = (t - jar.t0) / 1000;
+    const TWIST = 1.6 * Math.PI;
+    if (jar.state === 'opening'){
+      if (REDUCED){
+        const e = clamp(s / 0.4, 0, 1); lidPose(tmp.lerpVectors(new V3(0, LID_Y, 0), LID_REST, e), TWIST * e, 0);
+      } else if (s < 0.75){
+        const e = sine(s / 0.75); lidPose(tmp.set(0, LID_Y + lerp(0.05 * jar.lift0, 0.11, e), 0), lerp(0.35 * jar.lift0, TWIST, e), 0);
+      } else if (s < 1.5){
+        const e = easeInOut((s - 0.75) / 0.75); tmp.lerpVectors(LID_HOVER, LID_REST, e); tmp.y += 0.38 * Math.sin(Math.PI * e); lidPose(tmp, TWIST + 0.6 * e, Math.sin(Math.PI * e) * 0.5);
+      } else lidPose(LID_REST, TWIST + 0.6, 0);
+      let th = 0;
+      if (!REDUCED){ if (s < 1.2) th = 0; else if (s < 1.8) th = TIP_MAX * easeInOut((s - 1.2) / 0.6); else if (s < 2.65) th = TIP_MAX; else if (s < 3.4) th = TIP_MAX * (1 - easeInOut((s - 2.65) / 0.75)); }
+      jarPivot.quaternion.setFromAxisAngle(tipAxis, th);
+      jarBlob.material.opacity = 0.38 * (1 - th / TIP_MAX * 0.5);
+      lidBlob.position.set(lid.position.x, 0.002, lid.position.z); lidBlob.material.opacity = 0.32 * clamp(1 - lid.position.y * 3, 0, 1);
+      if (s >= OPEN_END){ jar.state = 'open'; setJarUI('open'); }
+      busy = true;
+    } else if (jar.state === 'closing'){
+      if (REDUCED){ const e = clamp(s / 0.4, 0, 1); lidPose(tmp.lerpVectors(LID_REST, new V3(0, LID_Y, 0), e), TWIST * (1 - e), 0); }
+      else if (s < 0.85) lidPose(LID_REST, TWIST + 0.6, 0);
+      else if (s < 1.55){ const e = easeInOut((s - 0.85) / 0.7); tmp.lerpVectors(LID_REST, LID_HOVER, e); tmp.y += 0.38 * Math.sin(Math.PI * e); lidPose(tmp, TWIST + 0.6 * (1 - e), Math.sin(Math.PI * e) * 0.5); }
+      else { const e = sine(clamp((s - 1.55) / 0.6, 0, 1)); lidPose(tmp.set(0, LID_Y + 0.11 * (1 - e), 0), TWIST * (1 - e), 0); }
+      lidBlob.position.set(lid.position.x, 0.002, lid.position.z); lidBlob.material.opacity = 0.32 * clamp(1 - lid.position.y * 3, 0, 1);
+      if (s >= CLOSE_END){ jar.state = 'closed'; jar.lift = 0; lidPose(tmp.set(0, LID_Y, 0), 0, 0); lidBlob.material.opacity = 0; setJarUI('closed'); }
+      busy = true;
+    }
+    return busy;
+  }
+  function updatePods(t){
+    let busy = false;
+    for (const p of pods){
+      const f = p.fly, b = p.back;
+      if (!f && !b) continue;
+      busy = true;
+      if (f){
+        if (f.reduced){ const s = clamp((t - f.t0) / 300, 0, 1); p.root.visible = s > 0; p.root.position.copy(p.restPos); p.root.quaternion.copy(p.restQuat); p.root.scale.setScalar(Math.max(0.001, s)); if (s >= 1) p.fly = null; syncPod(p); continue; }
+        const tau = (t - f.t0) / 1000;
+        if (tau < 0){ if (p.root.visible){ p.root.visible = false; syncPod(p); } continue; }
+        p.root.visible = true;
+        const T = f.TA + f.TB + f.TC, P = p.root.position;
+        if (tau < f.TA){ const s = tau / f.TA; P.lerpVectors(f.S, f.L1, s); P.y = f.S.y + f.v0 * tau - 0.5 * f.g * tau * tau; p.root.scale.setScalar(Math.min(1, 0.55 + tau * 6)); }
+        else if (tau < f.TA + f.TB){ const s = (tau - f.TA) / f.TB; P.lerpVectors(f.L1, f.L2, s); P.y = p.restY + f.hop * 4 * s * (1 - s); p.root.scale.setScalar(1); }
+        else if (tau < T){ const s = (tau - f.TA - f.TB) / f.TC; P.lerpVectors(f.L2, p.restPos, easeOut(s)); P.y = p.restY; }
+        else { P.copy(p.restPos); p.root.quaternion.copy(p.restQuat); p.fly = null; syncPod(p); continue; }
+        const e = easeOut(Math.min(1, tau / T));
+        qa.setFromAxisAngle(f.axis, f.spin * (1 - e)); p.root.quaternion.copy(p.restQuat).multiply(qa);
+      } else {
+        if (b.reduced){ const s = clamp((t - b.t0) / 260, 0, 1); p.root.scale.setScalar(Math.max(0.001, 1 - s)); if (s >= 1){ p.root.visible = false; p.back = null; resetHalves(p); p.root.scale.setScalar(1); } syncPod(p); continue; }
+        const s = clamp((t - b.t0) / b.dur, 0, 1);
+        if (s <= 0) continue;
+        const e = easeInOut(s);
+        p.root.position.lerpVectors(b.from, b.to, e); p.root.position.y = lerp(b.from.y, b.to.y, e) + 0.55 * Math.sin(Math.PI * e);
+        qa.setFromAxisAngle(b.axis, e * 4); p.root.quaternion.copy(b.q0).multiply(qa);
+        p.root.scale.setScalar(s > 0.72 ? Math.max(0.001, 1 - (s - 0.72) / 0.28) : 1);
+        if (s >= 1){ p.root.visible = false; p.back = null; p.root.scale.setScalar(1); resetHalves(p); }
+      }
+      syncPod(p);
+    }
+    return busy;
+  }
+
+  function goInside(){
+    if (tab !== 'jar' || jar.state !== 'open') return;
+    touch(); closeCard(true);
+    const P = spill.root.position;
+    tweenCam({t: [P.x, P.y, P.z], yaw: cam.yaw, pitch: Math.max(cam.pitch, 0.55), dist: 0.5}, 0.75); start();
+    const swap = () => {
+      setTab('pod');                       // page-level tab switch (builds the hero pod on first use)
+      const v = VIEWS.pod();
+      cam.target.set(...v.t); cam.yaw = 0.15; cam.pitch = 0.62; cam.dist = v.dist * 0.5; cam.touched = true;
+      tweenCam({t: v.t, yaw: 0.15, pitch: 0.55, dist: v.dist}, 1.2);
+      heroGoal = {from: heroOpen, to: 1, t0: now() + 250, dur: REDUCED ? 1 : 1500};
+      canvas.style.opacity = '1'; dirty = true; start();
+    };
+    if (REDUCED){ swap(); return; }
+    setTimeout(() => { canvas.style.opacity = '0'; setTimeout(swap, 230); }, 720);
+  }
+
+  /* =================================================================
+     HOTSPOTS
+     ================================================================= */
+  const pinEls = PINS.map((p, i) => {
+    const b = document.createElement('button'); b.className = 'pin'; b.type = 'button';
+    b.setAttribute('aria-label', `${p.title}. Show details`);
+    b.innerHTML = '<span class="pin__dot"></span>';
+    b.addEventListener('click', (e) => { e.stopPropagation(); if (p.go === 'pod') goInside(); else if (p.go === 'open') openJar(); else openCard(i); });
+    $('hotspots').appendChild(b); return b;
+  });
+  const pinObj = () => ({jar: jarBody, lid, spill: spill.root, heroA: hero && hero.halfA, heroSeeds: hero && hero.seeds, heroRoot: hero && hero.root});
+  let keepOut = [];
+  function measureKeepOut(){
+    const sr = stage.getBoundingClientRect(), pad = 18;
+    const els = ['tools', 'jarBtn', 'heroBar', 'hsCard', 'illChip'].map(id => $(id));
+    if (!$('hintText').classList.contains('gone')) els.push($('hintText'));
+    keepOut = els.filter(el => el && !el.hidden && el.offsetParent !== null && !(el.closest('[hidden]'))).map(el => {
+      const r = el.getBoundingClientRect(); return {l: r.left - sr.left - pad, t: r.top - sr.top - pad, r: r.right - sr.left + pad, b: r.bottom - sr.top + pad};
+    });
+  }
+  const nW = new V3(), camDir = new V3(), lastPin = [];
+  function projectPins(){
+    const W = canvas.clientWidth, H = canvas.clientHeight, objs = pinObj();
+    if (keepDirty || ++keepAge > 20){ measureKeepOut(); keepDirty = false; keepAge = 0; }
+    PINS.forEach((p, i) => {
+      const el = pinEls[i];
+      let on = active && p.tab === tab && (UI.card < 0 || UI.card === i);
+      if (on && tab === 'jar') on = p.when === 'open' ? (jar.state === 'open' && !spill.useHalves && spill.root.visible) : jar.state === 'closed';
+      const o = objs[p.obj];
+      let x = 0, y = 0;
+      if (on && o){
+        o.updateWorldMatrix(true, false);
+        tmp.set(...p.p).applyMatrix4(o.matrixWorld);
+        if (p.n){ nW.set(...p.n).normalize().transformDirection(o.matrixWorld); camDir.copy(camera.position).sub(tmp).normalize(); if (nW.dot(camDir) < 0.18) on = false; }
+        tmp2.copy(tmp).project(camera);
+        x = (tmp2.x * 0.5 + 0.5) * W; y = (-tmp2.y * 0.5 + 0.5) * H;
+        if (tmp2.z > 1 || x < 24 || x > W - 24 || y < 24 || y > H - 24) on = false;
+        if (on && keepOut.some(k => x > k.l && x < k.r && y > k.t && y < k.b)) on = false;
+      } else on = false;
+      const key = on ? `${x.toFixed(1)},${y.toFixed(1)},${UI.card === i}` : 'off';
+      if (lastPin[i] === key) return;
+      lastPin[i] = key;
+      if (on) el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+      el.classList.toggle('on', on);
+      el.classList.toggle('is-active', UI.card === i);
+      el.tabIndex = on ? 0 : -1;
+    });
+  }
+
+  /* =================================================================
+     RENDER LOOP (renders only when something changes; adapts resolution if frames run slow)
+     ================================================================= */
+  function resize(){
+    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+    renderer.setPixelRatio(PR);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.fov = camera.aspect < 0.9 ? 36 : 32; camera.updateProjectionMatrix();
+    if (UI.card >= 0) setOffsetGoal();
+    keepDirty = true; dirty = true; start();
+  }
+  let last = now(), slowN = 0, slowT = 0;
+  function tick(t){
+    raf = 0;
+    const raw = (t - last) / 1000, dt = Math.min(0.05, raw); last = t;
+    let busy = updateCamera(dt, t), moved = false;
+    if (tab === 'jar'){ moved = updateJar(t) || moved; moved = updatePods(t) || moved; moved = updateCracks(t) || moved; }
+    else if (hero && heroGoal){ const s = clamp((t - heroGoal.t0) / heroGoal.dur, 0, 1); setHeroOpen(lerp(heroGoal.from, heroGoal.to, easeInOut(s))); syncRange(); if (s >= 1) heroGoal = null; moved = true; }
+    if (moved) shadowDirty = true;
+    busy = busy || moved;
+    if (busy || dirty){
+      if (shadowDirty){ renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
+      renderer.render(tab === 'jar' ? scene : S2.scene, camera);
+      projectPins();
+      dirty = false;
+      // adaptive resolution: if continuous frames average slower than ~40fps, step the pixel ratio down
+      if (busy && raw < 0.1){ slowT += raw; if (++slowN >= 40){ if (slowT / slowN > 0.026 && PR > 1){ PR = Math.max(1, PR - 0.25); resize(); } slowN = 0; slowT = 0; } }
+      else { slowN = 0; slowT = 0; }
+    }
+    if (busy || ptrs.size) start();
+  }
+  function start(){ if (!raf && active && onScreen && !document.hidden) raf = requestAnimationFrame(tick); }
+  function stop(){ if (raf) cancelAnimationFrame(raf); raf = 0; }
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; onScreen ? (dirty = true, start()) : stop(); }).observe(stage);
+  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : (last = now(), dirty = true, start()); });
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stop(); }, false);
+  canvas.addEventListener('webglcontextrestored', () => { shadowDirty = true; dirty = true; start(); }, false);
+
+  function syncRange(){ const v = Math.round(heroOpen * 100); if (+podRange.value !== v){ podRange.value = v; paintRange(); } }
+  function setOffsetGoal(){
+    const c = $('hsCard'), sr = stage.getBoundingClientRect();
+    if (c.hidden){ cam.offGoal = 0; return; }
+    const top = c.getBoundingClientRect().top - sr.top;
+    cam.offGoal = Math.max(0, sr.height / 2 - Math.max(80, top) / 2);
+  }
+
+  resize();
+  cams.jar = mkCam(VIEWS.closed()); cam = cams.jar;
+  start();
+
+  return {
+    setActive(on){ active = on; keepDirty = true; if (on){ last = now(); dirty = true; start(); } else stop(); },
+    setTab(t){
+      if (t === tab) return;
+      if (t === 'pod' && !hero){ buildHero(); }
+      tab = t;
+      if (!cams[t]) cams[t] = mkCam(t === 'pod' ? VIEWS.pod() : VIEWS.closed());
+      cam = cams[t]; cam.offGoal = cam.offY = 0;
+      if (t === 'pod') syncRange();
+      shadowDirty = true; keepDirty = true; dirty = true; start();
+    },
+    openJar, closeJar,
+    goInside,
+    ui(){ keepDirty = true; dirty = true; start(); },
+    zoom(f){ touch(); const L = LIMITS[tab]; const goal = clamp(cam.dist * f, L[0], L[1]); tweenCam({t: cam.target.toArray(), yaw: cam.yaw, pitch: cam.pitch, dist: goal}, 0.35); start(); },
+    reset(){ touch(); const v = tab === 'pod' ? VIEWS.pod() : (jar.state === 'closed' || jar.state === 'closing' ? VIEWS.closed() : VIEWS.open()); tweenCam(v, 0.8); start(); },
+    focusPin(i){
+      const p = PINS[i]; touch();
+      if (tab === 'pod' && p.open != null && heroOpen < p.open - 0.05){ heroGoal = {from: heroOpen, to: p.open, t0: now(), dur: REDUCED ? 1 : 900}; }
+      requestAnimationFrame(() => { setOffsetGoal(); keepDirty = true; dirty = true; start(); });
+      tweenCam(p.view.fit ? {...p.view, dist: Math.max(p.view.dist, fitDist(...p.view.fit))} : p.view, 0.85); start();
+    },
+    unfocus(animate){ cam.offGoal = 0; keepDirty = true; if (animate) this.reset(); dirty = true; start(); },
+    setPodOpen(t){ if (!hero) return; heroGoal = null; touch(); setHeroOpen(t); start(); },
+    _cam(){ return {dist: cam.dist, pitch: cam.pitch, yaw: cam.yaw, t: cam.target.toArray(), off: cam.offY, aspect: camera.aspect, pr: PR}; },
+    _qa(){
+      return {state: jar.state, tab, heroOpen, pr: PR, pods: pods.filter(p => p.root.visible).map(p => { const c = toScreen(p.root.position); return {x: c.x, y: c.y, open: p.open}; }),
+        lid: toScreen(new V3(0, LID_Y + 0.09, 0)), info: renderer.info.render};
+    },
+  };
+}
+
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+</script>
+</body>
+</html>
